@@ -1,7 +1,5 @@
 # Sensors
 
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/banners/banner.png" alt="Sensors" width="700">
-
 > The Sensors addon (`ra_sensors`) adds blocks that detect entities and manage entity tags using redstone signals. Perfect for adventure maps, security systems, and automated farms.
 
 **Namespace:** `ra_sensors`  
@@ -20,8 +18,6 @@
 ---
 
 ## 👁️ Entity Detector
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/blocks/entity_detector.png" alt="Entity Detector" width="160">
 
 Detects entities within a configurable range and outputs a redstone signal when entities are present.
 
@@ -51,34 +47,14 @@ Use the **Creative Data Handler** to configure detection range and entity type f
 
 ### Setup Example
 
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/examples/entity_detector_setup.png" alt="Entity Detector Setup" width="480">
-
 ```
                  ┌──── range ────┐
 [Redstone Lamp] ← [Entity Detector] ··· (player enters range) ··· → Lamp turns ON
 ```
 
-### Crafting Recipe
-
-```
-┌─────────┬──────────────┬─────────┐
-│ Cobble  │   Cobble     │ Cobble  │
-├─────────┼──────────────┼─────────┤
-│Spider Eye│ Sculk Sensor│Redstone │
-├─────────┼──────────────┼─────────┤
-│ Cobble  │   Cobble     │ Cobble  │
-└─────────┴──────────────┴─────────┘
-
-Result: 1× Entity Detector
-```
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/recipes/entity_detector.png" alt="Entity Detector Recipe" width="300">
-
 ---
 
 ## 🏷️ Tag Adder
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/blocks/tag_adder.png" alt="Tag Adder" width="160">
 
 Adds a custom tag to entities in range when powered by redstone. Essential for adventure maps and command-based systems.
 
@@ -95,10 +71,9 @@ Adds a custom tag to entities in range when powered by redstone. Essential for a
 | Property | Description | Default |
 |----------|-------------|---------|
 | `tag` | The tag to add to entities | — |
-| `range` | Range in blocks | 5 |
 | `entity_type` | Entity type filter | All entities |
 
-Use the **Creative Data Handler** to configure the tag name, range, and entity filter.
+Use the **Creative Data Handler** to configure the tag name or entity filter.
 
 ### Behavior
 
@@ -113,27 +88,9 @@ Use the **Creative Data Handler** to configure the tag name, range, and entity f
 [Lever ON] → [Tag Adder (tag="in_zone")] ··· (entities nearby) ··· → Entities get "in_zone" tag
 ```
 
-### Crafting Recipe
-
-```
-┌─────────┬──────────────────────────┬─────────┐
-│ Cobble  │        Cobble            │ Cobble  │
-├─────────┼──────────────────────────┼─────────┤
-│Name Tag │Green Glazed Terracotta   │Redstone │
-├─────────┼──────────────────────────┼─────────┤
-│ Cobble  │        Cobble            │ Cobble  │
-└─────────┴──────────────────────────┴─────────┘
-
-Result: 1× Tag Adder
-```
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/recipes/tag_adder.png" alt="Tag Adder Recipe" width="300">
-
 ---
 
 ## 🚫 Tag Remover
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/blocks/tag_remover.png" alt="Tag Remover" width="160">
 
 Removes a custom tag from entities in range when powered by redstone. The counterpart to the Tag Adder.
 
@@ -150,10 +107,9 @@ Removes a custom tag from entities in range when powered by redstone. The counte
 | Property | Description | Default |
 |----------|-------------|---------|
 | `tag` | The tag to remove from entities | — |
-| `range` | Range in blocks | 5 |
 | `entity_type` | Entity type filter | All entities |
 
-Use the **Creative Data Handler** to configure the tag name, range, and entity filter.
+Use the **Creative Data Handler** to configure the tag name or entity filter.
 
 ### Behavior
 
@@ -173,27 +129,10 @@ Combine **Tag Adder** and **Tag Remover** to create zone-based systems:
 [Pressure Plate] → [Tag Remover "in_zone"]
 ```
 
-### Crafting Recipe
-
-```
-┌─────────┬────────────────────────┬──────────────┐
-│ Cobble  │       Cobble           │   Cobble     │
-├─────────┼────────────────────────┼──────────────┤
-│Name Tag │Red Glazed Terracotta   │ Water Bucket │
-├─────────┼────────────────────────┼──────────────┤
-│ Cobble  │       Cobble           │   Cobble     │
-└─────────┴────────────────────────┴──────────────┘
-
-Result: 1× Tag Remover
-```
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/recipes/tag_remover.png" alt="Tag Remover Recipe" width="300">
-
 ---
 
 ## Sensor Tips
 
-- **Performance:** Sensors tick every game tick. Keep detection ranges reasonable to maintain performance.
 - **Entity Types:** Use the Creative Data Handler to filter specific entity types. Example: set `entity_type` to `minecraft:player` to only detect players.
 - **Combining Sensors:** Chain an Entity Detector with Tag Adder/Remover for complex entity management systems.
 - **Adventure Maps:** Use Tag Adder/Remover with command blocks for checkpoint systems, quest progress, and access control.

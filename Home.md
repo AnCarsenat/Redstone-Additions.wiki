@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/icon.png" alt="Redstone Additions V3" width="128">
 
-**Version:** 3.1.0  
+**Version:** 3.1.0+  
 **Minecraft:** 1.21+  
 **Author:** [AnCarsenat](https://github.com/AnCarsenat)
 
@@ -77,7 +77,7 @@ This gives you every custom block, tool, and some output blocks for testing.
 **Item:** Blaze Rod (with enchantment glint)  
 **Obtain:** `/function ra:tools/wrench/give`
 
-The Wrench lets you interact with custom blocks:
+The Wrench lets you interact with custom blocks modifying a certain property:
 - **Shift + Right-Click** on a UNI Gate to cycle through logic gate modes (AND → OR → NOT → XOR → NAND → NOR → XNOR)
 - The current mode is displayed in chat
 

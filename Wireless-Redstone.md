@@ -1,7 +1,5 @@
 # Wireless Redstone
 
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/banners/banner.png" alt="Wireless Redstone" width="700">
-
 > The Wireless Redstone addon (`ra_wireless`) lets you transmit redstone signals across any distance using channels. No more messy redstone trails across your world!
 
 **Namespace:** `ra_wireless`  
@@ -21,8 +19,6 @@
 
 ## How Wireless Redstone Works
 
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/examples/wireless_diagram.png" alt="Wireless Diagram" width="480">
-
 Wireless Redstone uses a **channel-based system**:
 
 1. **Emitters** and **Receivers** are assigned a **channel number** (1–65535)
@@ -41,8 +37,6 @@ Wireless Redstone uses a **channel-based system**:
 ---
 
 ## 📡 Wireless Emitter
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/blocks/emitter.png" alt="Wireless Emitter" width="160">
 
 Transmits a wireless redstone signal when powered. All receivers on the matching channel will activate.
 
@@ -70,29 +64,9 @@ Use the **Creative Data Handler** to set the channel.
 - Works across any distance in the same dimension
 - Can be disabled via the `enabled` property
 
-### Crafting Recipe
-
-```
-┌──────┬──────────────────┬──────┐
-│ Gold │ End Stone Bricks │ Gold │
-├──────┼──────────────────┼──────┤
-│ ESB  │    Redstone      │ ESB  │
-├──────┼──────────────────┼──────┤
-│ Gold │ End Stone Bricks │ Gold │
-└──────┴──────────────────┴──────┘
-
-Gold = Gold Ingot
-ESB = End Stone Bricks
-Result: 1× Wireless Emitter
-```
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/recipes/emitter.png" alt="Emitter Recipe" width="300">
-
 ---
 
 ## 📻 Wireless Receiver
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/blocks/receiver.png" alt="Wireless Receiver" width="160">
 
 Receives wireless signals and outputs redstone. Activates when an emitter or remote on the matching channel transmits.
 
@@ -122,29 +96,9 @@ Use the **Creative Data Handler** to set the channel and mode.
 - Can be controlled by both Emitters and Remotes
 - Can be disabled via the `enabled` property
 
-### Crafting Recipe
-
-```
-┌──────┬──────────────┬──────┐
-│ Gold │ Purpur Block │ Gold │
-├──────┼──────────────┼──────┤
-│Purpur│   Redstone   │Purpur│
-├──────┼──────────────┼──────┤
-│ Gold │ Purpur Block │ Gold │
-└──────┴──────────────┴──────┘
-
-Gold = Gold Ingot
-Purpur = Purpur Block
-Result: 1× Wireless Receiver
-```
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/recipes/receiver.png" alt="Receiver Recipe" width="300">
-
 ---
 
 ## 🎮 Redstone Remote
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/blocks/remote.png" alt="Redstone Remote" width="160">
 
 A handheld item that sends a wireless pulse to all receivers on its channel. No emitter block needed!
 
@@ -178,30 +132,11 @@ The current channel is displayed in the item's lore text.
 - Portable — use anywhere without placing blocks
 - Channel is shown in the item tooltip
 
-### Crafting Recipe
-
-```
-┌──────┬──────────┬──────┐
-│      │   Gold   │      │
-├──────┼──────────┼──────┤
-│ Gold │ Redstone │ Gold │
-├──────┼──────────┼──────┤
-│      │  Stick   │      │
-└──────┴──────────┴──────┘
-
-Gold = Gold Ingot
-Result: 1× Redstone Remote
-```
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/recipes/remote.png" alt="Remote Recipe" width="300">
-
 ---
 
 ## Examples
 
 ### Example 1: Simple Wireless Door
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/examples/wireless_door.png" alt="Wireless Door Example" width="480">
 
 1. Place a **Wireless Emitter** near a lever
 2. Place a **Wireless Receiver** next to an iron door

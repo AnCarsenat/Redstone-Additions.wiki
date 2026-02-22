@@ -1,7 +1,5 @@
 # Logic Gates
 
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/banners/banner.png" alt="Logic Gates" width="700">
-
 > The Logic Gates addon (`ra_gates`) adds programmable redstone logic gates and signal modifiers. All gates use compact **3×3×3 multiblock structures** that detect redstone input from all 6 directions.
 
 **Namespace:** `ra_gates`  
@@ -23,8 +21,6 @@
 ---
 
 ## 🔵 UNI Gate
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/blocks/uni_gate.png" alt="UNI Gate" width="160">
 
 **The centerpiece of Redstone Additions.** A single programmable block that can function as any of the 7 classic logic gate types.
 
@@ -59,24 +55,6 @@
 
 **Mode Cycle:** AND → OR → NOT → XOR → NAND → NOR → XNOR → AND → ...
 
-### Crafting Recipe
-
-```
-┌─────┬─────┬─────┐
-│  S  │  S  │  S  │
-├─────┼─────┼─────┤
-│  S  │  R  │  S  │
-├─────┼─────┼─────┤
-│  S  │  S  │  S  │
-└─────┴─────┴─────┘
-
-S = Smooth Stone Slab
-R = Redstone Dust
-Result: 1× UNI Gate
-```
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/recipes/uni_gate.png" alt="UNI Gate Recipe" width="300">
-
 ### Multiblock Structure
 
 ```
@@ -97,8 +75,6 @@ When the gate output is **TRUE**, surrounding iron blocks transform into **redst
 
 ### Example: Two-Input AND Gate
 
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/examples/and_gate_setup.png" alt="AND Gate Example" width="480">
-
 ```
         [Lever A]
             │
@@ -112,8 +88,6 @@ The output redstone block only appears when **both** Lever A and Lever B are ON.
 ---
 
 ## ⏰ Clock
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/blocks/clock.png" alt="Clock" width="160">
 
 A programmable redstone clock that pulses at a configurable interval.
 
@@ -138,8 +112,6 @@ Use the **Creative Data Handler** to adjust the interval.
 
 ## ⏳ Delayer
 
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/blocks/delayer.png" alt="Delayer" width="160">
-
 Delays a redstone signal by a configurable number of ticks before outputting it.
 
 ### Properties
@@ -156,30 +128,9 @@ Delays a redstone signal by a configurable number of ticks before outputting it.
 |----------|-------------|---------|
 | `delay` | Delay in ticks before output | 10 |
 
-### Crafting Recipe
-
-```
-┌─────┬─────┬─────┐
-│  S  │  C  │  S  │
-├─────┼─────┼─────┤
-│  C  │  R  │  C  │
-├─────┼─────┼─────┤
-│  S  │  C  │  S  │
-└─────┴─────┴─────┘
-
-S = Stone Bricks
-C = Chiseled Stone Bricks
-R = Redstone Dust
-Result: 1× Delayer
-```
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/recipes/delayer.png" alt="Delayer Recipe" width="300">
-
 ---
 
 ## 📏 Extender
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/blocks/extender.png" alt="Extender" width="160">
 
 Extends the duration of a redstone pulse by a configurable amount of ticks.
 
@@ -197,30 +148,9 @@ Extends the duration of a redstone pulse by a configurable amount of ticks.
 |----------|-------------|---------|
 | `extend` | Extra ticks to add to pulse | 10 |
 
-### Crafting Recipe
-
-```
-┌─────┬─────┬─────┐
-│  C  │  M  │  C  │
-├─────┼─────┼─────┤
-│  M  │  R  │  M  │
-├─────┼─────┼─────┤
-│  C  │  M  │  C  │
-└─────┴─────┴─────┘
-
-C = Cobblestone
-M = Mossy Cobblestone
-R = Redstone Dust
-Result: 1× Extender
-```
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/recipes/extender.png" alt="Extender Recipe" width="300">
-
 ---
 
 ## ✂️ Shortener
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/blocks/shortener.png" alt="Shortener" width="160">
 
 Shortens a redstone pulse to a configurable duration.
 
@@ -238,30 +168,9 @@ Shortens a redstone pulse to a configurable duration.
 |----------|-------------|---------|
 | `pulse` | Output pulse duration in ticks | 4 |
 
-### Crafting Recipe
-
-```
-┌─────┬─────┬─────┐
-│  S  │  M  │  S  │
-├─────┼─────┼─────┤
-│  M  │  R  │  M  │
-├─────┼─────┼─────┤
-│  S  │  M  │  S  │
-└─────┴─────┴─────┘
-
-S = Stone Bricks
-M = Mossy Stone Bricks
-R = Redstone Dust
-Result: 1× Shortener
-```
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/recipes/shortener.png" alt="Shortener Recipe" width="300">
-
 ---
 
 ## 🎲 Randomizer
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/blocks/randomizer.png" alt="Randomizer" width="160">
 
 Outputs a random redstone signal when powered. Great for randomized contraptions, games, and unpredictable mechanics.
 
@@ -272,25 +181,6 @@ Outputs a random redstone signal when powered. Great for randomized contraptions
 | **Base Block** | Bookshelf |
 | **Item Model** | `minecraft:bookshelf` |
 | **Craftable** | ✅ Yes |
-
-### Crafting Recipe
-
-```
-┌─────┬─────┬─────┐
-│  P  │  B  │  P  │
-├─────┼─────┼─────┤
-│  B  │  R  │  B  │
-├─────┼─────┼─────┤
-│  P  │  B  │  P  │
-└─────┴─────┴─────┘
-
-P = Paper
-B = Bookshelf
-R = Redstone Dust
-Result: 1× Randomizer
-```
-
-<img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/docs/images/recipes/randomizer.png" alt="Randomizer Recipe" width="300">
 
 ---
 
