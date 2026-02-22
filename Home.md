@@ -178,4 +178,10 @@ Each addon is independent and hooks into the core via **function tags**.
 
 ---
 
-*Redstone Additions V3 is free to use and modify. Please credit the original author when redistributing.*
+## License
+
+**Copyright (c) 2026 AnCarsenat. All rights reserved.**
+
+You may **use** this datapack on any world or server and **modify** it for private use. You may **not** redistribute, reupload, mirror, or repackage it — in whole or in part — on any platform without explicit written permission from the author. Linking to the official [Modrinth](https://modrinth.com/datapack/redstone-additions-v3) or [GitHub](https://github.com/AnCarsenat/Redstone-Additions-V3) download pages is always permitted and encouraged.
+
+If you feature this datapack in videos, streams, or articles, please credit **AnCarsenat** and link to the official repository. See the full [LICENSE](https://github.com/AnCarsenat/Redstone-Additions-V3/blob/main/LICENSE) for complete terms.
