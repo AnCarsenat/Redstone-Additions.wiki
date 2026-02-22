@@ -24,26 +24,19 @@
 
 Redstone Additions is built on a **modular namespace system**:
 
-```
-┌──────────────────────────────────────────────────┐
-│                    Minecraft                      │
-│              tags/function/load.json              │
-│                       │                           │
-│                  ┌────▼────┐                      │
-│                  │   ra    │  Core: placement,    │
-│                  │  (core) │  tools, crafting     │
-│                  └────┬────┘                      │
-│              ┌────────┼────────┐                  │
-│         ┌────▼───┐    │   ┌───▼────┐             │
-│         │ ra_lib │    │   │ra_advs │             │
-│         │(library│    │   │(awards)│             │
-│         └────────┘    │   └────────┘             │
-│    ┌──────┬───────┬───┴──────┐                   │
-│ ┌──▼───┐┌─▼──┐┌──▼───┐┌────▼────┐               │
-│ │gates ││int. ││sens. ││wireless │  Addon        │
-│ │      ││     ││      ││        │  namespaces    │
-│ └──────┘└─────┘└──────┘└────────┘               │
-└──────────────────────────────────────────────────┘
+```mermaid
+graph TD
+    MC["Minecraft<br/>tags/function/load.json"] --> RA["ra (core)<br/>placement, tools, crafting"]
+    RA --> LIB["ra_lib<br/>shared library"]
+    RA --> ADV["ra_advancements<br/>advancement trees"]
+    RA --> G["ra_gates"]
+    RA --> I["ra_interactive"]
+    RA --> S["ra_sensors"]
+    RA --> W["ra_wireless"]
+    G -.->|uses| LIB
+    I -.->|uses| LIB
+    S -.->|uses| LIB
+    W -.->|uses| LIB
 ```
 
 **Key Concepts:**
@@ -58,12 +51,14 @@ Redstone Additions is built on a **modular namespace system**:
 
 Custom blocks use **bat spawn eggs** as their item representation:
 
-```
-┌─────────────────┐     ┌──────────────┐     ┌────────────────┐
-│ Player places   │     │ System       │     │ Block is       │
-│ bat spawn egg   ├────►│ detects bat  ├────►│ placed with    │
-│ (custom item)   │     │ with tags    │     │ armor stand    │
-└─────────────────┘     └──────────────┘     └────────────────┘
+```mermaid
+flowchart LR
+    A["Player places<br/>bat spawn egg"] --> B["System detects bat<br/>with tags"]
+    B --> C["Physical block placed<br/>+ armor stand marker"]
+    C --> D["Every tick:<br/>marker runs block logic"]
+    D --> E{"Block broken?"}
+    E -- No --> D
+    E -- Yes --> F["Drop custom item<br/>& kill marker"]
 ```
 
 **Detailed flow:**
