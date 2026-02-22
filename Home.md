@@ -28,13 +28,13 @@
 ## Installation
 
 ### Step 1 — Download
-Download the latest release from the [GitHub repository](https://github.com/AnCarsenat/Redstone-Additions-V3) or clone it:
+Download the latest release from the [Modrinth download page](https://modrinth.com/datapack/redstone-additions-v3?version=1.21.11#download) or clone it from github with:
 ```bash
 git clone https://github.com/AnCarsenat/Redstone-Additions-V3.git
 ```
 
 ### Step 2 — Install
-Copy the `redstone_additions_v3.0.0` folder into your world's `datapacks` directory:
+Copy the `redstone_additions_v3.0.0` folder or  `redstone_additions_vX.X.X.zip` zip folder into your world's `datapacks` directory:
 ```
 .minecraft/saves/<your_world>/datapacks/redstone_additions_v3.0.0/
 ```
