@@ -1,141 +1,46 @@
 # Sensors
 
-> The Sensors addon (`ra_sensors`) adds blocks that detect entities and manage entity tags using redstone signals. Perfect for adventure maps, security systems, and automated farms.
+The `ra_sensors` module provides entity detection and tag mutation blocks.
 
-**Namespace:** `ra_sensors`  
-**Get all items:** `/function ra_sensors:items/give_all`
+- Namespace: `ra_sensors`
+- Give all: `/function ra_sensors:items/give_all`
 
----
+## Block Summary
 
-## Overview
+| Block | Item model | Recipe | Trigger model | Property model |
+|---|---|---|---|---|
+| Entity Detector | `minecraft:waxed_chiseled_copper` | Yes | Continuous | `entity_selector` |
+| Tag Adder | `minecraft:green_glazed_terracotta` | Yes | Rising edge | `tag`, `entity_selector` |
+| Tag Remover | `minecraft:red_glazed_terracotta` | Yes | Rising edge | `tag`, `entity_selector` |
 
-| Block | Appearance | Description |
-|-------|------------|-------------|
-| [Entity Detector](#-entity-detector) | Sculk Sensor | Detects entities in range, outputs redstone |
-| [Tag Adder](#-tag-adder) | Green Glazed Terracotta | Adds tags to entities when powered |
-| [Tag Remover](#-tag-remover) | Red Glazed Terracotta | Removes tags from entities when powered |
+## Entity Detector
 
----
+Entity Detector runs every tick and evaluates a configurable selector.
 
-## 👁️ Entity Detector
+- Default selector at placement: `@e[type=minecraft:pig,distance=..5]`
+- Uses macro dispatch through `detect_macro`.
+- Output state is reflected by redstone shell swap (iron/redstone block shell logic).
 
-Detects entities within a configurable range and outputs a redstone signal when entities are present.
+## Tag Adder
 
-### Properties
+Tag Adder applies tags only when power rises from off to on.
 
-| Property | Value |
-|----------|-------|
-| **Base Block** | Sculk Sensor |
-| **Item Model** | `minecraft:sculk_sensor` |
-| **Craftable** | ✅ Yes |
+- Tick includes `ra_lib:redstone/detect`.
+- Rising edge condition: `tag=ra.powered` and `tag=!ra.was_powered`.
+- Uses macro expansion for dynamic selector and tag values.
 
-### Editable Properties
+## Tag Remover
 
-| Property | Description | Default |
-|----------|-------------|---------|
-| `distance` | Detection range in blocks | 5 |
-| `entity_type` | Entity type to detect (e.g., `minecraft:player`) | All entities |
+Tag Remover also runs on rising edge.
 
-Use the **Creative Data Handler** to configure detection range and entity type filter.
+- If `data.properties.tag` is empty or missing, it runs clear-all behavior for matched entities.
+- Otherwise it removes only the configured tag.
 
-### Behavior
+## Practical Use
 
-- Outputs redstone when an entity is within range
-- Removes redstone output when no entities are detected
-- Can filter for specific entity types
-- Works as a proximity sensor for security systems, automatic doors, etc.
-
-### Setup Example
-
-```
-                 ┌──── range ────┐
-[Redstone Lamp] ← [Entity Detector] ··· (player enters range) ··· → Lamp turns ON
-```
-
----
-
-## 🏷️ Tag Adder
-
-Adds a custom tag to entities in range when powered by redstone. Essential for adventure maps and command-based systems.
-
-### Properties
-
-| Property | Value |
-|----------|-------|
-| **Base Block** | Green Glazed Terracotta |
-| **Item Model** | `minecraft:green_glazed_terracotta` |
-| **Craftable** | ✅ Yes |
-
-### Editable Properties
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `tag` | The tag to add to entities | — |
-| `entity_type` | Entity type filter | All entities |
-
-Use the **Creative Data Handler** to configure the tag name or entity filter.
-
-### Behavior
-
-- **Rising edge trigger** — activates when power turns ON (not while held)
-- Adds the specified tag to all matching entities within range
-- Works with any entity type (players, mobs, items, etc.)
-- Tagged entities can then be targeted with commands or other blocks
-
-### Use Case: Zone Tagging
-
-```
-[Lever ON] → [Tag Adder (tag="in_zone")] ··· (entities nearby) ··· → Entities get "in_zone" tag
-```
-
----
-
-## 🚫 Tag Remover
-
-Removes a custom tag from entities in range when powered by redstone. The counterpart to the Tag Adder.
-
-### Properties
-
-| Property | Value |
-|----------|-------|
-| **Base Block** | Red Glazed Terracotta |
-| **Item Model** | `minecraft:red_glazed_terracotta` |
-| **Craftable** | ✅ Yes |
-
-### Editable Properties
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `tag` | The tag to remove from entities | — |
-| `entity_type` | Entity type filter | All entities |
-
-Use the **Creative Data Handler** to configure the tag name or entity filter.
-
-### Behavior
-
-- **Rising edge trigger** — activates when power turns ON
-- Removes the specified tag from all matching entities within range
-- Works with any entity type
-
-### Use Case: Zone System
-
-Combine **Tag Adder** and **Tag Remover** to create zone-based systems:
-
-```
-                    ┌── Zone Entry ──┐
-[Pressure Plate] → [Tag Adder "in_zone"]
-                    
-                    ┌── Zone Exit ──┐  
-[Pressure Plate] → [Tag Remover "in_zone"]
-```
-
----
-
-## Sensor Tips
-
-- **Entity Types:** Use the Creative Data Handler to filter specific entity types. Example: set `entity_type` to `minecraft:player` to only detect players.
-- **Combining Sensors:** Chain an Entity Detector with Tag Adder/Remover for complex entity management systems.
-- **Adventure Maps:** Use Tag Adder/Remover with command blocks for checkpoint systems, quest progress, and access control.
+- Build trigger zones by pairing Tag Adder and Tag Remover with plates or detector lines.
+- Use Entity Detector for map events by setting selector strings directly.
+- Keep selectors targeted to avoid expensive global scans.
 
 ---
 

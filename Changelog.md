@@ -1,60 +1,49 @@
 # Changelog
 
-## V3.1.0 (Current)
-- Version bump with refinements
+This page mirrors key datapack milestones from the main project changelog.
 
-## V3.0.1 (January 2026)
+## 4.0.0 (2026-02-24)
 
-### New Features
-- **Wireless Redstone system** (`ra_wireless` namespace)
-  - Wireless Emitter: Transmit signals across any distance
-  - Wireless Receiver: Receive signals on matching channels
-  - Redstone Remote: Handheld remote to pulse receivers
-- Remote now **pulses** receivers (4-tick duration) instead of toggling
+### Added
 
-### Improvements
-- **Creative Data Handler** major overhaul:
-  - Can now edit all block properties interactively
-  - Added **[Modify]** buttons to each property in the menu
-  - Added **[Edit All]** button for bulk editing
-  - Added **[+Add]** button for adding new properties
-  - Now supports all properties: `channel`, `distance`, `extend`, `pulse`, `entity_type`, and more
+- Goggles tool with nearby status rendering for custom blocks and multiblocks.
+- Blast Forge heat system with fuel tiers and heat-scaled processing speed.
+- Clock crafting recipe.
+- Uninstall confirmation flow (`/function ra:uninstall` -> confirm/cancel).
+- Formal project conventions in `GUIDELINES.md`.
 
-### Bug Fixes
-- Fixed JSON text event syntax (`hover_event`/`click_event` with underscores)
-- Fixed tool lore formatting (no longer resets to italic)
+### Changed
 
-### Advancements
-- Added missing advancements for all blocks:
-  - `ra_wireless`: emitter, receiver, remote
-  - `ra_gates`: beamer, delayer, extender, randomizer, shortener
-  - `ra_interactive`: item_pipe, message_block, pusher, spitter, infinite cauldrons
-  - `ra_sensors`: entity_detector
+- Naming and registration consistency improvements across modules.
+- Cleanup of debug/test give output in core give-all flow.
 
----
+### Fixed
 
-## V3.0.0 (January 2026)
+- Removed references to non-implemented beamer content.
+- Disabled stale conveyor recipe file.
+- Removed stray namespace-local `pack.mcmeta` file.
+- Fixed duplicated/misaligned objective setup and version references.
 
-### Major Changes
-- **Complete rewrite** from Redstone Additions V1
-- Added **20+ custom blocks** across 4 addon categories
-- New **UNI Gate** system with 7 logic gate modes in one block
-- New **Wrench** tool for cycling block modes
-- New **Creative Data Handler** for inspecting/editing block properties
+## 3.3.0 (2026-02-23)
 
-### Architecture
-- Modular namespace system (`ra`, `ra_lib`, `ra_gates`, `ra_interactive`, `ra_sensors`)
-- Bat-based placement system with recipe book integration
-- Shared library (`ra_lib`) for orientation, placement, redstone detection, and inventory
+- Macro-based multiblock directional architecture.
+- Marker data initialization reliability improvements.
+- Blast Forge structure and recipe updates.
 
-### Bug Fixes
-- Fixed all block duplication bugs in survival mode
-- Simplified break detection (removed `ra_lib` removal system)
+## 3.2.0 (2026-02-23)
 
-### Removals
-- Removed individual gate recipes (UNI Gate is the universal solution)
-- Removed `player_detector` and `tag_checker` (unfinished blocks)
-- Renamed "Conveyor" to "Item Pipe"
+- Multiblock data model normalization (`inputs`, `outputs`, `properties`, `controls`).
+- Blast Forge IO and structure refactor.
+
+## 3.1.0 (2026-02-23)
+
+- Introduced `ra_lib_multiblock` and `ra_multiblock` module foundations.
+- Added multiblock bases and initial wrench assembly support.
+- Switched wireless channels from numeric to string identifiers.
+
+## 3.0.0 (Initial)
+
+- Initial release of core modules, tools, and custom block families.
 
 ---
 

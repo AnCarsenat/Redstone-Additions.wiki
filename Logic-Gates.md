@@ -1,219 +1,79 @@
 # Logic Gates
 
-> The Logic Gates addon (`ra_gates`) adds programmable redstone logic gates and signal modifiers. All gates use compact **3×3×3 multiblock structures** that detect redstone input from all 6 directions.
+The `ra_gates` module adds six compact blocks for logic and timing.
 
-**Namespace:** `ra_gates`  
-**Get all items:** `/function ra_gates:items/give_all`
+- Namespace: `ra_gates`
+- Give all: `/function ra_gates:items/give_all`
 
----
+## Block Summary
 
-## Overview
+| Block | Item model | Recipe | Main property |
+|---|---|---|---|
+| UNI Gate | `minecraft:smooth_stone_slab` | Yes | `gate_type` |
+| Clock | `minecraft:daylight_detector` | Yes | `cooldown` |
+| Delayer | `minecraft:chiseled_stone_bricks` | Yes | `delay` |
+| Extender | `minecraft:mossy_cobblestone` | Yes | `extend` |
+| Randomizer | `minecraft:bookshelf` | Yes | `chance` |
+| Shortener | `minecraft:mossy_stone_bricks` | Yes | `pulse` |
 
-| Block | Appearance | Craftable | Description |
-|-------|------------|-----------|-------------|
-| [UNI Gate](#-uni-gate) | Smooth Stone Slab | ✅ Yes | Universal gate — one block, seven modes |
-| [Clock](#-clock) | Daylight Detector | Creative only | Programmable redstone clock |
-| [Delayer](#-delayer) | Chiseled Stone Bricks | ✅ Yes | Delays redstone signals |
-| [Extender](#-extender) | Mossy Cobblestone | ✅ Yes | Extends redstone pulse duration |
-| [Shortener](#-shortener) | Mossy Stone Bricks | ✅ Yes | Shortens redstone pulse duration |
-| [Randomizer](#-randomizer) | Bookshelf | ✅ Yes | Random redstone output |
+## Shared Signal Model
 
----
+All gate markers are read by `ra_gates:check_signals`, which computes:
 
-## 🔵 UNI Gate
+- `ra.act_red`: active adjacent inputs
+- `ra.inac_red`: inactive adjacent inputs
 
-**The centerpiece of Redstone Additions.** A single programmable block that can function as any of the 7 classic logic gate types.
+Detection is based on redstone wire, redstone torches, and levers around the gate marker.
 
-### Properties
+## UNI Gate
 
-| Property | Value |
-|----------|-------|
-| **Base Block** | Smooth Stone Slab |
-| **Item Model** | `minecraft:smooth_stone_slab` |
-| **Craftable** | ✅ Yes |
-| **Default Mode** | AND |
+UNI Gate is a single block that switches between seven boolean modes.
 
-### How It Works
+- Default mode: `and`
+- Mode storage: `data.properties.gate_type`
+- Mode cycle via Wrench: `and -> or -> not -> xor -> nand -> nor -> xnor`
 
-1. **Place** a UNI Gate
-2. **Build** a 3×3×3 cube of iron blocks around it (the UNI Gate goes in the center)
-3. **Connect** redstone inputs from any of the 6 sides
-4. **Cycle modes** by holding the **Wrench** and pressing **Shift + Right-Click**
-5. The gate evaluates inputs and **transforms iron blocks to redstone blocks** when the output is TRUE
+Output behavior:
 
-### Gate Modes
+- True output fills a 3x3x3 shell from iron blocks to redstone blocks.
+- False output restores redstone blocks back to iron blocks.
 
-| Mode | Symbol | Output is TRUE when... |
-|------|--------|----------------------|
-| **AND** | `∧` | ALL inputs are powered |
-| **OR** | `∨` | ANY input is powered |
-| **NOT** | `¬` | NO inputs are powered |
-| **XOR** | `⊕` | EXACTLY ONE input is powered |
-| **NAND** | `⊼` | NOT all inputs are powered |
-| **NOR** | `⊽` | NO inputs are powered |
-| **XNOR** | `⊙` | NOT exactly one input is powered |
+## Clock
 
-**Mode Cycle:** AND → OR → NOT → XOR → NAND → NOR → XNOR → AND → ...
+Clock toggles a 3x3x3 iron/redstone output shell on an internal timer.
 
-### Multiblock Structure
+- Default property key: `cooldown`
+- Backward-compat migration in CDH exists for old `delay` values.
 
-```
-Layer 1 (bottom):    Layer 2 (middle):     Layer 3 (top):
-┌───┬───┬───┐        ┌───┬───┬───┐        ┌───┬───┬───┐
-│ I │ I │ I │        │ I │ I │ I │        │ I │ I │ I │
-├───┼───┼───┤        ├───┼───┼───┤        ├───┼───┼───┤
-│ I │ I │ I │        │ I │ U │ I │        │ I │ I │ I │
-├───┼───┼───┤        ├───┼───┼───┤        ├───┼───┼───┤
-│ I │ I │ I │        │ I │ I │ I │        │ I │ I │ I │
-└───┴───┴───┘        └───┴───┴───┘        └───┴───┴───┘
+## Delayer
 
-I = Iron Block
-U = UNI Gate (center)
-```
+Delayer waits a configurable number of ticks before output.
 
-When the gate output is **TRUE**, surrounding iron blocks transform into **redstone blocks**. When **FALSE**, they revert to iron blocks.
+- Property key: `delay`
+- Default set in process: `20` ticks
+- Resets when input power drops
 
-### Example: Two-Input AND Gate
+## Extender
 
-```
-        [Lever A]
-            │
-[Lever B]──[UNI Gate (AND)]── Iron→Redstone output
-            │
-      (iron blocks)
-```
+Extender keeps output active for extra ticks after input turns off.
 
-The output redstone block only appears when **both** Lever A and Lever B are ON.
+- Property key: `extend`
+- Default set in process: `20` ticks
 
----
+## Randomizer
 
-## ⏰ Clock
+Randomizer rolls on rising edge and conditionally outputs signal.
 
-A programmable redstone clock that pulses at a configurable interval.
+- Property key: `chance`
+- Default set in process: `50`
+- Effective clamp: `0..100`
 
-### Properties
+## Shortener
 
-| Property | Value |
-|----------|-------|
-| **Base Block** | Daylight Detector |
-| **Item Model** | `minecraft:daylight_detector` |
-| **Craftable** | ❌ Creative only |
-| **Default Interval** | 20 ticks (1 second) |
+Shortener converts an input into a fixed-width pulse.
 
-### Editable Properties
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `interval` | Ticks between pulses | 20 |
-
-Use the **Creative Data Handler** to adjust the interval.
-
----
-
-## ⏳ Delayer
-
-Delays a redstone signal by a configurable number of ticks before outputting it.
-
-### Properties
-
-| Property | Value |
-|----------|-------|
-| **Base Block** | Chiseled Stone Bricks |
-| **Item Model** | `minecraft:chiseled_stone_bricks` |
-| **Craftable** | ✅ Yes |
-
-### Editable Properties
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `delay` | Delay in ticks before output | 10 |
-
----
-
-## 📏 Extender
-
-Extends the duration of a redstone pulse by a configurable amount of ticks.
-
-### Properties
-
-| Property | Value |
-|----------|-------|
-| **Base Block** | Mossy Cobblestone |
-| **Item Model** | `minecraft:mossy_cobblestone` |
-| **Craftable** | ✅ Yes |
-
-### Editable Properties
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `extend` | Extra ticks to add to pulse | 10 |
-
----
-
-## ✂️ Shortener
-
-Shortens a redstone pulse to a configurable duration.
-
-### Properties
-
-| Property | Value |
-|----------|-------|
-| **Base Block** | Mossy Stone Bricks |
-| **Item Model** | `minecraft:mossy_stone_bricks` |
-| **Craftable** | ✅ Yes |
-
-### Editable Properties
-
-| Property | Description | Default |
-|----------|-------------|---------|
-| `pulse` | Output pulse duration in ticks | 4 |
-
----
-
-## 🎲 Randomizer
-
-Outputs a random redstone signal when powered. Great for randomized contraptions, games, and unpredictable mechanics.
-
-### Properties
-
-| Property | Value |
-|----------|-------|
-| **Base Block** | Bookshelf |
-| **Item Model** | `minecraft:bookshelf` |
-| **Craftable** | ✅ Yes |
-
----
-
-## Individual Logic Gates (Creative Only)
-
-> **Note:** Individual gate blocks are **not craftable** in survival. Use the **UNI Gate** instead and cycle through modes with the Wrench. Individual gates are available via:
-> ```mcfunction
-> /function ra_gates:items/give_all
-> ```
-
-| Gate | Output |
-|------|--------|
-| AND Gate | TRUE when **all** inputs are powered |
-| OR Gate | TRUE when **any** input is powered |
-| NOT Gate | TRUE when **no** inputs are powered |
-| XOR Gate | TRUE when **exactly one** input is powered |
-| NAND Gate | TRUE when **not all** inputs are powered |
-| NOR Gate | TRUE when **no** inputs are powered |
-| XNOR Gate | TRUE when **not exactly one** input is powered |
-
-All individual gates use the same 3×3×3 iron block multiblock structure and Smooth Stone Slab appearance as the UNI Gate.
-
----
-
-## Redstone Detection
-
-All gates in this addon detect redstone from **all 6 directions** (North, South, East, West, Up, Down). They detect:
-
-- **Redstone Dust** (wire) — checks power level
-- **Redstone Torches** — checks lit state
-- **Levers** — checks powered state
-
-The system counts active (`ra.act_red`) and inactive (`ra.inac_red`) inputs to evaluate gate logic.
+- Property key: `pulse`
+- Default set in process: `2` ticks
 
 ---
 
