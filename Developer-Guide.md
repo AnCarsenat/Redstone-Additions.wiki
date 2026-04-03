@@ -17,6 +17,7 @@
 7. [Common Patterns](#common-patterns)
 8. [Critical Rules & Bug Prevention](#critical-rules--bug-prevention)
 9. [Full Example: Custom Block](#full-example-custom-laser)
+10. [Multiblock Deep Dive](#multiblock-deep-dive)
 
 ---
 
@@ -672,6 +673,100 @@ kill @s
   ]
 }
 ```
+
+---
+
+## Multiblock Deep Dive
+
+This section explains exactly how RA multiblocks work in v4, where failures usually happen, and what to verify when debugging.
+
+### 1) Entity Model
+
+RA uses two different marker types:
+
+- Custom single-block machines: `armor_stand` with `ra.custom_block.*`
+- Assembled multiblocks: `marker` entity with `ra.multiblock`
+
+Multiblock marker data shape:
+
+```snbt
+{
+  data: {
+   type: "blast_forge" | "upgrade_platform" | ...,
+   facing: "north" | "south" | "east" | "west" | "none",
+   properties: { enabled: 1b, speed: 1 },
+   inputs: { ... },
+   outputs: { ... },
+   controls: { ... }
+  }
+}
+```
+
+### 2) Assembly Lifecycle
+
+1. Player places a multiblock base (still a normal custom block marker).
+2. Wrench interaction reaches `ra:tools/wrench/handle_multiblock_base`.
+3. Tier-specific function sets `storage ra:multiblock type`.
+4. `ra_lib_multiblock:try_assemble` runs:
+  - Guards against duplicate marker at same base.
+  - Calls `#ra_lib_multiblock:validate`.
+  - Creates marker only if `#mb_result ra.multiblock = 1`.
+5. `ra_lib_multiblock:create_marker` summons a `marker` at centered block position.
+6. `ra_lib_multiblock:setup_marker` copies storage into entity `data.*` and runs `#ra_lib_multiblock:setup_type`.
+
+### 3) Validation Model
+
+- Assembly-time validation: `#ra_lib_multiblock:validate`
+- Periodic integrity check: `#ra_lib_multiblock:check_structure` via `ra_lib_multiblock:validate_all`
+- Runtime tick dispatch: `#ra_lib_multiblock:tick`
+- Disassembly hook: `#ra_lib_multiblock:on_break`
+
+If a periodic check returns `0`, `ra_lib_multiblock:disassemble` is executed and marker is removed.
+
+### 4) Directional Multiblocks
+
+Blast forge uses precomputed direction templates in storage:
+
+- `ra:multiblock bf_dir.north`
+- `ra:multiblock bf_dir.south`
+- `ra:multiblock bf_dir.east`
+- `ra:multiblock bf_dir.west`
+
+Each template contains:
+
+- Absolute offset macros for required blocks (`furnace`, `in1`, `out1`, `b1`, `f1` ...)
+- IO metadata compounds (`io_inputs`, `io_outputs`, `io_controls`)
+
+`check_blocks` is the single source of truth: both assembly and integrity checks use it, so validation logic stays consistent.
+
+### 5) Why "Multiblock Not Working" Happens
+
+Most common causes:
+
+- Wrench raycast misses the base marker entity even though player is looking at the base block.
+- Legacy base markers are missing modern tier tags and only have `data.properties.tier`.
+- Structure is valid visually but one required block offset does not match expected block/tag.
+- A marker is already present in the same block and assembly is correctly rejected.
+
+### 6) Current Fixes Implemented
+
+The wrench flow now has two reliability paths:
+
+- Entity path: interact with detected base marker (`ra.multiblock_base` and `ra.custom_block.multiblock_base`).
+- Block fallback path: if no marker is detected, `ra:tools/wrench/try_multiblock` checks looked-at block type directly (`waxed_copper_block`, `iron_block`, `gold_block`, `diamond_block`, `netherite_block`) and attempts assembly.
+
+Compatibility also includes legacy markers by reading `data.properties.tier` when tier tags are absent.
+
+### 7) Practical Debug Checklist
+
+1. Confirm base marker exists at base position:
+  - `@e[tag=ra.multiblock_base,distance=..2]`
+2. Confirm no assembled marker already overlaps:
+  - `@e[tag=ra.multiblock,distance=..1]`
+3. Verify `storage ra:multiblock` gets `type` before assembly.
+4. Enable debug tag (`ra.debug`) to read structure validation output.
+5. Verify marker has `data.type`, `data.facing`, `data.properties.enabled` after creation.
+6. If assembly works but instantly disassembles, inspect periodic `check_structure` path for that type.
 
 ---
 
