@@ -770,6 +770,60 @@ Compatibility also includes legacy markers by reading `data.properties.tier` whe
 
 ---
 
+## Example Namespace
+
+The two showcase multiblocks now live under `ra_example` instead of the generic multiblock namespace.
+
+- `ra_example:blocks/copper_base` provides the Blast Forge base item and placement flow.
+- `ra_example:blocks/netherite_base` provides the Upgrade Platform base item and placement flow.
+- `ra_example:blast_forge/*` and `ra_example:upgrade_platform/*` are the public hooks used by the multiblock library.
+
+This keeps the shared library (`ra_lib_multiblock`) separate from the example content, which makes it clearer where new multiblocks should be added.
+
+## Block Displays And Models
+
+Multiblock bases can now carry an attached `block_display` visual.
+
+- `ra_multiblock:blocks/base_handle_placement` places the physical block and the armor stand, then optionally summons a `block_display`.
+- `ra_multiblock:load` now supplies `display_block` and `display_scale` for each tier.
+- `ra_multiblock:blocks/base_on_break` cleans the display up with the armor stand.
+
+In practice, this gives each base a second visual layer that can act like a custom model without changing the real block logic. If you want a different model, change the `display_block` entry in tier data.
+
+## Upgrade Chances
+
+The upgrade platform now has a failure roll per recipe. A failed roll consumes the input item and produces nothing.
+
+Current progression curve:
+
+| Input | Output | Success |
+|------|------|------|
+| Copper ingot | Iron ingot | 50% |
+| Iron ingot | Gold ingot | 33% |
+| Gold ingot | Diamond | 5% |
+| Diamond | Netherite scrap | 10% |
+| Raw copper | Raw iron | 50% |
+| Raw iron | Raw gold | 33% |
+| Coal | Lapis lazuli | 50% |
+| Lapis lazuli | Redstone | 33% |
+| Redstone | Emerald | 10% |
+| Emerald | Amethyst shard | 5% |
+
+The implementation rolls `$1..100$` per item, compares it to the configured threshold, and only spawns the result when the roll succeeds.
+
+## Progression Guide
+
+The new example advancements live under `data/ra_advancements/advancement/ra_example*`.
+
+- The root guide explains the example multiblock path.
+- The first step unlocks when the player obtains the example Blast Forge base item.
+- The next step unlocks the Upgrade Platform base item.
+- The final guide entry gives a compact end-to-end path for the showcase structures.
+
+The criteria match the example item custom data, so they stay tied to the moved `ra_example` items instead of generic bat spawn eggs.
+
+---
+
 ## Quick Start Checklist
 
 When adding a new custom block, make sure you have:
