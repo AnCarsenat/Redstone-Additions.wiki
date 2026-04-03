@@ -108,6 +108,7 @@ Path example:
 - [Block Reference](Block-Reference)
 - [Recipe Reference](Recipe-Reference)
 - [Developer Guide](Developer-Guide)
+- [Extension Examples](Extension-Examples)
 - [Changelog](Changelog)
 
 ## Support

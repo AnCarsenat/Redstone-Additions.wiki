@@ -20,6 +20,7 @@
 
 **Developers**
 * [Developer Guide](Developer-Guide)
+* [Extension Examples](Extension-Examples)
 
 ---
 

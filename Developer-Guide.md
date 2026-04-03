@@ -159,3 +159,4 @@ Related pages:
 - [Block Reference](Block-Reference)
 - [Recipe Reference](Recipe-Reference)
 - [Multiblocks](Multiblocks)
+- [Extension Examples](Extension-Examples)
