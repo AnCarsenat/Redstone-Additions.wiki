@@ -7,20 +7,18 @@ This page mirrors key datapack milestones from the main project changelog.
 ### Added
 
 - New wiki architecture deep-dive page with full runtime flow and lifecycle diagrams.
+- Advancement coverage for refactored redstone component recipes.
 
 ### Changed
 
-- Recipe and progression cleanup across multiple modules.
+- Recipe and progression cleanup across redstone component recipes.
 - Unified Delayer/Extender/Shortener recipe path around quartz block progression.
-- Selector hardening for load and upgrade routes.
-- Normalized Creative Data Handler tellraw formatting.
-- Major documentation rewrite for readability and contributor onboarding.
+- README and changelog documentation refresh for the 4.0.1 release.
 
 ### Fixed
 
 - Fixed remote advancement criteria mismatch.
-- Fixed Blast Forge text clipping and display alignment issues.
-- Fixed clock display item positioning.
+- Fixed Blast Forge text clipping inside the forge.
 
 ## 4.0.0 (2026-02-24)
 
