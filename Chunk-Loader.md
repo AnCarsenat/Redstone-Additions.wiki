@@ -4,6 +4,7 @@ The `ra_chunk_loader` module contains one block that force-loads its chunk while
 
 - Namespace: `ra_chunk_loader`
 - Give all: `/function ra_chunk_loader:items/give_all`
+- Runtime architecture: [How It Works](How-It-Works)
 
 ## Block Summary
 
@@ -39,6 +40,12 @@ Because this block writes to forceload state, treat it as infrastructure:
 - Document where loaders are placed.
 - Clean up abandoned loaders in old farms.
 - Use `/forceload query` during diagnostics.
+
+## Contributor Notes
+
+1. Keep edge-detection logic strict to avoid repeated `forceload` churn.
+2. Preserve on-break and unpowered cleanup paths to prevent stuck forced chunks.
+3. Test loader behavior across reloads and power flicker conditions.
 
 ---
 

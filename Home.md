@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/icon.png" alt="Redstone Additions V3" width="128">
 
-**Version:** 4.0.0  
+**Version:** 4.0.1  
 **Minecraft:** 1.21+  
 **Author:** [AnCarsenat](https://github.com/AnCarsenat)
 
@@ -11,6 +11,13 @@
 Redstone Additions V3 is a vanilla datapack with modular systems for automation, redstone logic, sensors, wireless signaling, chunk control, and multiblock infrastructure.
 
 This wiki is synced to the source layout in `redstone_additions_v3.0.0/data`.
+
+## What Is New In 4.0.1
+
+- Recipe and advancement progression cleanup.
+- Rendering and targeting reliability improvements for marker-driven displays.
+- Stability updates for selector-heavy runtime paths.
+- Full wiki rewrite with architecture-first documentation.
 
 ## Feature Map
 
@@ -88,6 +95,8 @@ Path example:
 4. `ra_lib:placement/place` places a real block and creates an invisible marker entity.
 5. Module tick functions process marker logic every tick.
 
+For the full internal pipeline, read [How It Works](How-It-Works).
+
 ## Architecture Snapshot
 
 | Namespace | Role |
@@ -105,6 +114,7 @@ Path example:
 
 ## Reference Pages
 
+- [How It Works](How-It-Works)
 - [Block Reference](Block-Reference)
 - [Recipe Reference](Recipe-Reference)
 - [Developer Guide](Developer-Guide)

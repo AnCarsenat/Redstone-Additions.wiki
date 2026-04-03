@@ -2,16 +2,18 @@
 
 This matrix is generated from block folders, placement handler registrations, and recipe files in `redstone_additions_v3.0.0/data`.
 
+For lifecycle internals and marker architecture, see [How It Works](How-It-Works).
+
 ## Placeable Blocks
 
 | Module | Block ID | Display name | Item model | Recipe |
 |---|---|---|---|---|
 | ra_gates | uni_gate | UNI Gate | smooth_stone_slab | Yes |
 | ra_gates | clock | Clock | daylight_detector | Yes |
-| ra_gates | delayer | Delayer | chiseled_stone_bricks | Yes |
-| ra_gates | extender | Extender | mossy_cobblestone | Yes |
+| ra_gates | delayer | Delayer | quartz_block | Yes |
+| ra_gates | extender | Extender | quartz_block | Yes |
 | ra_gates | rand | Randomizer | bookshelf | Yes (`randomizer.json`) |
-| ra_gates | shortener | Shortener | mossy_stone_bricks | Yes |
+| ra_gates | shortener | Shortener | quartz_block | Yes |
 | ra_interactive | block_breaker | Block Breaker | dispenser | Yes |
 | ra_interactive | block_placer | Block Placer | dispenser | Yes |
 | ra_interactive | item_pipe | Item Pipe | dispenser | No |

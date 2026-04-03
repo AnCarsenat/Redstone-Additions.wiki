@@ -1,9 +1,10 @@
 # Logic Gates
 
-The `ra_gates` module adds six compact blocks for logic and timing.
+The `ra_gates` namespace provides compact logic and timing blocks for vanilla redstone builds.
 
 - Namespace: `ra_gates`
 - Give all: `/function ra_gates:items/give_all`
+- Runtime architecture: [How It Works](How-It-Works)
 
 ## Block Summary
 
@@ -11,69 +12,63 @@ The `ra_gates` module adds six compact blocks for logic and timing.
 |---|---|---|---|
 | UNI Gate | `minecraft:smooth_stone_slab` | Yes | `gate_type` |
 | Clock | `minecraft:daylight_detector` | Yes | `cooldown` |
-| Delayer | `minecraft:chiseled_stone_bricks` | Yes | `delay` |
-| Extender | `minecraft:mossy_cobblestone` | Yes | `extend` |
+| Delayer | `minecraft:quartz_block` | Yes | `delay` |
+| Extender | `minecraft:quartz_block` | Yes | `extend` |
 | Randomizer | `minecraft:bookshelf` | Yes | `chance` |
-| Shortener | `minecraft:mossy_stone_bricks` | Yes | `pulse` |
+| Shortener | `minecraft:quartz_block` | Yes | `pulse` |
 
-## Shared Signal Model
+## Shared Signal Pipeline
 
-All gate markers are read by `ra_gates:check_signals`, which computes:
+Most gate processing uses `ra_gates:check_signals` to populate:
 
-- `ra.act_red`: active adjacent inputs
-- `ra.inac_red`: inactive adjacent inputs
+- `ra.act_red`: active adjacent signal count
+- `ra.inac_red`: inactive adjacent signal count
 
-Detection is based on redstone wire, redstone torches, and levers around the gate marker.
+Each gate then resolves output behavior from those values and local properties.
+
+## Per-Block Behavior
 
 ## UNI Gate
 
-UNI Gate is a single block that switches between seven boolean modes.
-
-- Default mode: `and`
-- Mode storage: `data.properties.gate_type`
-- Mode cycle via Wrench: `and -> or -> not -> xor -> nand -> nor -> xnor`
-
-Output behavior:
-
-- True output fills a 3x3x3 shell from iron blocks to redstone blocks.
-- False output restores redstone blocks back to iron blocks.
+- Seven modes: `and`, `or`, `not`, `xor`, `nand`, `nor`, `xnor`
+- Mode value in `data.properties.gate_type`
+- Wrench cycles through available modes
 
 ## Clock
 
-Clock toggles a 3x3x3 iron/redstone output shell on an internal timer.
-
-- Default property key: `cooldown`
-- Backward-compat migration in CDH exists for old `delay` values.
+- Periodic pulse generator
+- Property: `data.properties.cooldown`
+- Includes migration compatibility for older `delay` key usage
 
 ## Delayer
 
-Delayer waits a configurable number of ticks before output.
-
-- Property key: `delay`
-- Default set in process: `20` ticks
-- Resets when input power drops
+- Delays rising signal by configurable ticks
+- Property: `data.properties.delay`
+- Default value: 20 ticks
 
 ## Extender
 
-Extender keeps output active for extra ticks after input turns off.
-
-- Property key: `extend`
-- Default set in process: `20` ticks
+- Extends output after input turns off
+- Property: `data.properties.extend`
+- Default value: 20 ticks
 
 ## Randomizer
 
-Randomizer rolls on rising edge and conditionally outputs signal.
-
-- Property key: `chance`
-- Default set in process: `50`
-- Effective clamp: `0..100`
+- Random chance output on rising edge
+- Property: `data.properties.chance`
+- Effective range: 0 to 100
 
 ## Shortener
 
-Shortener converts an input into a fixed-width pulse.
+- Converts input into fixed-width pulse
+- Property: `data.properties.pulse`
+- Default value: 2 ticks
 
-- Property key: `pulse`
-- Default set in process: `2` ticks
+## Debug and Tuning
+
+1. Use CDH to tune gate properties live.
+2. Use goggles to inspect runtime state while the circuit is active.
+3. If behavior appears inconsistent, check for orphan markers near replaced gates.
 
 ---
 

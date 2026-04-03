@@ -4,6 +4,7 @@ This page documents the multiblock stack currently shipped in source:
 
 - Runtime library: `ra_lib_multiblock`
 - Implementations: `ra_multiblock`
+- Full architecture: [How It Works](How-It-Works)
 
 ## Base Tiers
 
@@ -26,6 +27,11 @@ Each base has a dedicated recipe in `data/ra_multiblock/recipe`.
 5. Tick dispatch processes the active multiblock each tick.
 6. Structure failure or break event disassembles and cleans up.
 
+Assembly and validity are intentionally separated:
+
+- `ra_lib_multiblock` handles generic lifecycle.
+- `ra_multiblock` handles type-specific logic and recipes.
+
 ## Implemented Structures
 
 ### Blast Forge
@@ -38,6 +44,13 @@ Includes:
 - process logic
 - fuel consumption and heat behavior
 - recipe matching (`smelting`, `recycling`)
+
+Heat behavior summary:
+
+- Processing requires minimum heat.
+- Fuel items increase heat by tier.
+- Passive decay reduces heat over time.
+- Processing interval scales with heat range.
 
 ### Upgrade Platform
 
@@ -62,7 +75,27 @@ Key assets:
 - `storage ra:multiblock`
 - `data/ra_multiblock/drill_dir.json`
 
-Marker entities store typed data with properties, IO metadata, and status fields.
+Marker data model contains:
+
+- `data.type`
+- `data.facing`
+- `data.properties`
+- `data.inputs`
+- `data.outputs`
+- `data.controls`
+
+Type-specific runtime fields are commonly added in `data.data` and `data.status`.
+
+## Hook Surfaces
+
+New multiblock types should integrate through library hook tags:
+
+- `#ra_lib_multiblock:validate`
+- `#ra_lib_multiblock:setup_type`
+- `#ra_lib_multiblock:check_structure`
+- `#ra_lib_multiblock:on_break`
+
+Avoid bypassing these hooks; direct ad-hoc assembly logic tends to break periodic validation and teardown.
 
 ## Debug Checklist
 
@@ -71,6 +104,7 @@ Marker entities store typed data with properties, IO metadata, and status fields
 3. Verify validation functions return success before marker setup.
 4. Inspect marker `data.type`, `data.facing`, and property fields.
 5. If immediate disassembly occurs, inspect periodic structure check path.
+6. Verify wrench staging data exists in `storage ra:multiblock` before assembly call.
 
 ---
 

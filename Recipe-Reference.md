@@ -2,6 +2,8 @@
 
 This page lists recipe file ownership from `data/*/recipe/*.json`.
 
+For how recipes map into placement and marker runtime behavior, see [How It Works](How-It-Works).
+
 ## Core
 
 - `ra/recipe/goggles.json`

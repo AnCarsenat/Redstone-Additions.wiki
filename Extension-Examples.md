@@ -4,6 +4,8 @@ This page contains copy-paste-ready examples for building on Redstone Additions.
 
 All examples follow conventions from `GUIDELINES.md` and current v4 runtime behavior.
 
+Read [How It Works](How-It-Works) first if you need lifecycle context for these snippets.
+
 ## Example 1: Simple Custom Block (Pulse Beacon)
 
 Goal: place a block that emits a short pulse when powered.

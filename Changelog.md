@@ -2,6 +2,26 @@
 
 This page mirrors key datapack milestones from the main project changelog.
 
+## 4.0.1 (2026-04-03)
+
+### Added
+
+- New wiki architecture deep-dive page with full runtime flow and lifecycle diagrams.
+
+### Changed
+
+- Recipe and progression cleanup across multiple modules.
+- Unified Delayer/Extender/Shortener recipe path around quartz block progression.
+- Selector hardening for load and upgrade routes.
+- Normalized Creative Data Handler tellraw formatting.
+- Major documentation rewrite for readability and contributor onboarding.
+
+### Fixed
+
+- Fixed remote advancement criteria mismatch.
+- Fixed Blast Forge text clipping and display alignment issues.
+- Fixed clock display item positioning.
+
 ## 4.0.0 (2026-02-24)
 
 ### Added

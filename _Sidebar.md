@@ -13,6 +13,7 @@
 ---
 
 **References**
+* [How It Works](How-It-Works)
 * [Block Reference](Block-Reference)
 * [Recipe Reference](Recipe-Reference)
 

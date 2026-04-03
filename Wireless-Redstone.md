@@ -4,6 +4,7 @@ The `ra_wireless` module links emitters, receivers, and a handheld remote by cha
 
 - Namespace: `ra_wireless`
 - Give all: `/function ra_wireless:items/give_all`
+- Runtime architecture: [How It Works](How-It-Works)
 
 ## Channel Model
 
@@ -58,6 +59,12 @@ Remote pulse details:
 2. Keep both on the same channel string (for example `main`).
 3. Power the Emitter or pulse via Remote.
 4. Receiver output mirrors powered transmission or 4 tick remote pulses.
+
+## Contributor Notes
+
+1. Channels are strings, not numeric IDs.
+2. Keep emitter/receiver channel equality checks exact.
+3. Any channel UX changes must update both block properties and remote item custom_data logic.
 
 ---
 

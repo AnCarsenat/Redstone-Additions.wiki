@@ -4,6 +4,7 @@ The `ra_interactive` module provides 11 utility machines for automation and map 
 
 - Namespace: `ra_interactive`
 - Give all: `/function ra_interactive:items/give_all`
+- Runtime architecture: [How It Works](How-It-Works)
 
 ## Block Summary
 
@@ -38,6 +39,7 @@ The `ra_interactive` module provides 11 utility machines for automation and map 
 
 - Runs continuously without requiring redstone pulses.
 - Moves items at a 4 tick cycle.
+- Intentionally has no recipe in current release path.
 
 ### Item Mover
 
@@ -70,6 +72,12 @@ The `ra_interactive` module provides 11 utility machines for automation and map 
 - Internal ID uses `message_block` (placement tag and custom_data).
 - Folder path remains `blocks/message`.
 - Default properties initialized to message text and range.
+
+## Contributor Notes
+
+1. Keep machine-facing behavior tied to `dir_type` and orientation storage.
+2. For inventory machines, prefer `ra_lib:inventory/insert` and `ra_lib:inventory/remove` helpers.
+3. For redstone-triggered behavior, keep edge detection (`ra.was_powered`) explicit.
 
 ---
 

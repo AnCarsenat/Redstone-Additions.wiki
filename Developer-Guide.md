@@ -1,12 +1,12 @@
 # Developer Guide
 
-This guide documents the Redstone Additions runtime architecture used in `v4.0.0`.
+This guide documents implementation architecture and contributor workflow for `v4.0.1`.
 
-It focuses on how the datapack works and how to extend it safely. Copy-paste implementation examples are intentionally split into a dedicated page in the next documentation pass.
+If you want conceptual runtime flow first, start with [How It Works](How-It-Works). This page is focused on engineering-level extension and maintenance work.
 
-## Entry Points
+## 1) Core Entrypoints (`ra`)
 
-Core entrypoints are in namespace `ra`:
+Primary core functions:
 
 - `ra:load`
 - `ra:tick`
@@ -15,148 +15,227 @@ Core entrypoints are in namespace `ra`:
 
 `minecraft:load` points to `ra:load`.
 
-## Module Layout
+### `ra:load` responsibilities
 
-| Namespace | Purpose |
-|---|---|
-| `ra` | Core orchestration, placement dispatch, tools |
-| `ra_lib` | Shared utility functions |
-| `ra_lib_multiblock` | Shared multiblock lifecycle |
-| `ra_interactive` | Machine blocks |
-| `ra_gates` | Logic/timing blocks |
-| `ra_sensors` | Entity and tag sensors |
-| `ra_wireless` | Channel-based wireless signaling |
-| `ra_chunk_loader` | Force-load block |
-| `ra_multiblock` | Base tiers and assembled multiblocks |
-| `ra_advancements` | Advancement hooks |
-| `ra_example` | Example namespace for experimentation |
+- Initializes trigger and runtime scoreboards.
+- Seeds shared storage in `ra:temp`.
+- Initializes `ra_lib` and `ra_lib_multiblock`.
+- Initializes all gameplay namespaces.
+- Starts main tick loop.
 
-## Placement Lifecycle
+### `ra:tick` responsibilities
 
-Custom block items are bat spawn eggs with tags such as:
+- Clears stale click tags.
+- Runs placement detection.
+- Dispatches module ticks.
+- Runs goggles scanning.
+- Reschedules itself every tick.
 
-- `ra.spawned`
-- `ra.place.<block_id>`
+## 2) Shared Library: `ra_lib`
 
-Lifecycle:
+`ra_lib` is the reusable systems layer.
 
-1. `ra:placement/detect_bats` detects newly spawned tagged bats.
-2. `ra:placement/process_bat` runs placement handlers from `ra:placement_handlers`.
-3. Block handler calls `ra_lib:placement/place`.
-4. A real block is placed plus an invisible marker entity holding runtime state.
+### `ra_lib:init`
 
-## Marker State Model
+Calls module initializers:
 
-Marker data follows this convention:
+- `orientation/init`
+- `placement/init`
+- `inventory/init`
+- `redstone/init`
 
-- `data.properties.*`: configurable values (CDH editable)
-- `data.data.*`: runtime working state
-- `data.status.*`: user-facing status values (Goggles)
+## placement
 
-Common tags:
+Key functions:
+
+- `ra_lib:placement/place`
+- `ra_lib:placement/set_block`
+- `ra_lib:placement/set_block_facing`
+- `ra_lib:placement/set_block_simple`
+
+Contract of `place`:
+
+- Input macro fields: `block_id`, `block_tag`, `dir_type`.
+- Resolves facing through orientation library.
+- Places physical block.
+- Summons marker with `ra.custom_block`, typed tag, and `ra.new`.
+- Stores rotation/facing for downstream logic.
+
+## orientation
+
+Key functions:
+
+- `ra_lib:orientation/get_facing`
+- `ra_lib:orientation/set_facing`
+
+`dir_type` behavior:
+
+- `0`: no facing behavior
+- `1`: horizontal facing only
+- `2`: full directional (including up/down)
+
+## redstone
+
+Key function:
+
+- `ra_lib:redstone/detect`
+
+It computes:
+
+- aggregate power (`ra.power`)
+- directional power (`ra.power.north/south/east/west/up/down`)
+- power tags (`ra.powered`, directional tags, strong tag)
+
+Source-specific detectors are split under `ra_lib:redstone/detect/*`.
+
+## inventory
+
+Key functions:
+
+- `ra_lib:inventory/insert`
+- `ra_lib:inventory/remove`
+- `ra_lib:inventory/clear`
+
+`insert` uses loot insertion semantics for stack-safe behavior.
+`remove` is slot-aware and returns success/failure for machine logic.
+
+## 3) Shared Multiblock Library: `ra_lib_multiblock`
+
+`ra_lib_multiblock` provides generic lifecycle management for all multiblock types.
+
+Initialization:
+
+- creates `ra.multiblock`, `ra.mb_timer`, `ra.mb_enabled`
+- prepares `ra:multiblock` and temp storage branches
+
+Lifecycle functions:
+
+- `try_assemble`: entrypoint called by wrench assembly flow.
+- `create_marker`: summons aligned multiblock marker.
+- `setup_marker`: writes standardized marker data model.
+- `validate_all`: periodic validation pass.
+- `validate_single`: per-marker check.
+- `disassemble`: teardown and effects.
+
+Hook tags:
+
+- `#ra_lib_multiblock:validate`
+- `#ra_lib_multiblock:setup_type`
+- `#ra_lib_multiblock:check_structure`
+- `#ra_lib_multiblock:on_break`
+
+Any new multiblock type should plug into these hook tags instead of bypassing the library.
+
+## 4) Data and Marker Conventions
+
+Use this schema for custom block and multiblock markers:
+
+- `data.properties`: user-configurable fields.
+- `data.data`: runtime mutable state.
+- `data.status`: readable status for goggles/UX.
+
+Tag conventions:
 
 - `ra.custom_block`
 - `ra.custom_block.<id>`
-- `ra.broken`
+- `ra.multiblock`
 - `ra.new`
-- `ra.checkRed` (where gate-style signal checks are needed)
+- `ra.broken`
 
-## Tooling Internals
+Keep IDs consistent across:
 
-### Wrench
+- give item custom_data
+- placement tag
+- marker typed tag
+- recipe result custom_data
+- on-break drop item data
 
-- Item from `ra:tools/wrench/give`
-- Used for gate mode cycling and multiblock interactions.
+## 5) Tooling Integration
 
-### Creative Data Handler (CDH)
+## Wrench
 
-- Item from `ra:tools/creative_data_handler/give`
-- Captures target marker UUID in `storage ra:cdh`.
-- Works through `ra:tools/creative_data_handler/found_block` and menu functions.
+- mode cycling for compatible blocks
+- assembly/toggle interactions for multiblock bases and markers
 
-### Goggles
+## Creative Data Handler
 
-- Item from `ra:tools/goggles/give`
-- Tick hook in main loop: `ra:tools/goggles/tick`.
-- Renders block and multiblock status overlays.
+- property discovery and editing
+- type-specific property menus
+- internal data/status inspection helpers
 
-## Signal and Scoreboard Model
+When adding new configurable properties, update CDH mappings and defaults.
 
-Common scoreboards used by modules:
+## Goggles
 
-- `ra.cooldown`
-- `ra.facing`
-- `ra.power`
-- `ra.power.north|south|east|west|up|down`
-- `ra.act_red`
-- `ra.inac_red`
-- `ra.pulse_timer`
-- `ra.temp`
+- scans nearby custom markers and multiblocks
+- renders billboards from status fields
+- refreshes in timed batches
 
-Note: modules are mixed between `ra_lib:redstone/detect` and `ra_gates:check_signals` depending on block design.
+When adding new status fields, update goggles scan/status handlers.
 
-## Multiblock Architecture
+## 6) Contributor Workflow
 
-Multiblock flow is split between two namespaces:
+Use this sequence for safe feature delivery.
 
-- `ra_lib_multiblock`: generic assembly, marker setup, validation, disassembly
-- `ra_multiblock`: concrete structures (blast forge, upgrade platform, drills, base blocks)
+1. Define block/multiblock ID and naming.
+2. Implement give item, placement handler, tick, and break cleanup.
+3. Register placement handler and namespace load/tick hooks.
+4. Add recipe and advancement unlock path.
+5. Add CDH property support for editable settings.
+6. Add goggles status support for visible diagnostics.
+7. Update docs and changelog.
+8. Run in-world validation pass.
 
-Base tier blocks currently shipped in `ra_multiblock`:
+## New Block Checklist (Practical)
 
-- copper_base
-- iron_base
-- gold_base
-- diamond_base
-- netherite_base
+1. Item custom_data and `ra.place.*` tags are correct.
+2. Placement handler returns `1` only for matching bats.
+3. Block tick includes break detection and cleanup.
+4. On-break drop reproduces the same item signature.
+5. Block appears in module `give_all` and global `ra:give_all_items` where expected.
+6. Recipe and advancement IDs align.
 
-Key data sources:
+## New Multiblock Checklist (Practical)
 
-- `storage ra:multiblock`
-- `ra_multiblock/drill_dir.json`
+1. Validation hook registered in `#ra_lib_multiblock:validate`.
+2. Setup hook registered in `#ra_lib_multiblock:setup_type`.
+3. Periodic check hook registered in `#ra_lib_multiblock:check_structure`.
+4. Cleanup hook registered in `#ra_lib_multiblock:on_break`.
+5. Wrench assembly flow can stage required data in `storage ra:multiblock`.
+6. Marker stores `type`, `facing`, `properties`, IO/control metadata.
 
-## Namespace Extension Checklist
+## 7) Validation and Debug
 
-When adding a new block family namespace:
+After changes, run this minimum test set:
 
-1. Create `load.mcfunction` and `tick.mcfunction`.
-2. Add block folder(s) under `function/blocks/<name>/`.
-3. Add placement handler entries to `ra:placement_handlers`.
-4. Add item give hooks in namespace and core give-all where relevant.
-5. Add recipe and advancement entries.
-6. Add CDH and Goggles support for new properties and status.
+1. `/reload` with log inspection.
+2. Place each changed block once and verify marker tags.
+3. Break changed blocks and verify no orphan markers.
+4. Verify recipe output tags/custom_data.
+5. Test CDH edit operations on changed blocks.
+6. Test goggles status rendering for changed blocks.
+7. For multiblocks, test both assemble and disassemble paths.
 
-Use `GUIDELINES.md` in repo root as the canonical checklist.
+Useful selectors:
 
-## Validation and Debugging
-
-Recommended checks after changes:
-
-1. `/reload` and inspect log for missing function references.
-2. Place each new block once and verify marker tags.
-3. Break each placed block and verify no orphan marker remains.
-4. Confirm recipe outputs include correct custom data and placement tags.
-5. Test CDH edit path and Goggles status rendering.
-
-Useful debug selectors:
-
-- `@e[tag=ra.custom_block,distance=..10]`
-- `@e[tag=ra.multiblock,distance=..20]`
+- `@e[tag=ra.custom_block,distance=..20]`
+- `@e[tag=ra.multiblock,distance=..40]`
 - `@a[tag=ra.debug]`
 
-## Common Pitfalls
+## 8) Common Failure Modes
 
-- Inconsistent block ID between give item, placement tag, and on-break drop.
-- Missing `handle_placement` registration in `ra:placement_handlers`.
-- Forgetting break cleanup, resulting in orphan marker entities.
-- Assuming numeric wireless channels; current runtime is string-channel based.
-- Forgetting compatibility migration for renamed property keys.
+- ID mismatch between recipe result and placement handler tag.
+- Missing placement handler registration.
+- Forgetting to remove one-time tags (for example `ra.new`).
+- Not updating CDH/goggles when adding new properties.
+- Multiblock setup data missing required fields in storage before assembly.
+- Assuming numeric wireless channels; runtime channels are string values.
 
 ---
 
 Related pages:
 
+- [How It Works](How-It-Works)
 - [Block Reference](Block-Reference)
 - [Recipe Reference](Recipe-Reference)
-- [Multiblocks](Multiblocks)
 - [Extension Examples](Extension-Examples)

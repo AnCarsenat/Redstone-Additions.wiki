@@ -4,6 +4,7 @@ The `ra_sensors` module provides entity detection and tag mutation blocks.
 
 - Namespace: `ra_sensors`
 - Give all: `/function ra_sensors:items/give_all`
+- Runtime architecture: [How It Works](How-It-Works)
 
 ## Block Summary
 
@@ -41,6 +42,12 @@ Tag Remover also runs on rising edge.
 - Build trigger zones by pairing Tag Adder and Tag Remover with plates or detector lines.
 - Use Entity Detector for map events by setting selector strings directly.
 - Keep selectors targeted to avoid expensive global scans.
+
+## Contributor Notes
+
+1. Treat selector strings as user input: defensive checks prevent expensive scans.
+2. Keep sensor operations edge-triggered when mutation is destructive (tag add/remove).
+3. Expose editable fields through CDH and visible outputs through goggles when possible.
 
 ---
 
