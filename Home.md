@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/icon.png" alt="Redstone Additions V3" width="128">
 
-**Version:** 3.1.0+  
+**Version:** 4.0.0  
 **Minecraft:** 1.21+  
 **Author:** [AnCarsenat](https://github.com/AnCarsenat)
 
