@@ -17,14 +17,16 @@ The `ra_gates` namespace provides compact logic and timing blocks for vanilla re
 | Randomizer | `minecraft:bookshelf` | Yes | `chance` |
 | Shortener | `minecraft:quartz_block` | Yes | `pulse` |
 
-## Shared Signal Pipeline
+## Shared Signal Model
 
-Most gate processing uses `ra_gates:check_signals` to populate:
+Gate processing runs `ra_lib:redstone/detect` directly inside each block process function.
 
-- `ra.act_red`: active adjacent signal count
-- `ra.inac_red`: inactive adjacent signal count
+- Inputs are read from `ra.power.north/south/east/west/up/down` (`0..16`).
+- Active input count is computed as the number of directions with power `>= 1`.
+- Legacy-like inactive input handling for `and`/`nand` parity checks adjacent `redstone_wire[power=0]` and `lever[powered=false]`.
+- Any power in `1..16` counts as active for gate truth evaluation.
 
-Each gate then resolves output behavior from those values and local properties.
+Each gate then resolves output behavior from those derived input states and local properties.
 
 ## Per-Block Behavior
 

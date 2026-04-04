@@ -82,9 +82,22 @@ Key function:
 
 It computes:
 
-- aggregate power (`ra.power`)
-- directional power (`ra.power.north/south/east/west/up/down`)
+- aggregate power (`ra.power`, range `0..16`)
+- world-space directional power (`ra.power.north/south/east/west/up/down`)
+- look-space directional power (`ra.power.front/back/left/right/local_up/local_down`)
 - power tags (`ra.powered`, directional tags, strong tag)
+
+Power level contract:
+
+- `0` = no power
+- `1..15` = normal redstone power
+- `16` = superpower (direct powered repeater/comparator output into the block)
+- `ra.powered.strong` is set only when `ra.power == 16`
+
+Consumer model:
+
+- Gates and wireless emitter now consume `ra_lib:redstone/detect` directly per marker tick.
+- Legacy gate signal batching (`ra_gates:check_signals`) remains as a compatibility no-op and is not used by runtime tick flow.
 
 Source-specific detectors are split under `ra_lib:redstone/detect/*`.
 

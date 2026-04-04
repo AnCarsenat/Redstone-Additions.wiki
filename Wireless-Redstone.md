@@ -28,7 +28,7 @@ Matching is exact string equality.
 
 Emitter behavior:
 
-1. Reads redstone state from `ra.act_red` (via shared gate signal checks on `ra.checkRed`).
+1. Runs `ra_lib:redstone/detect` and reads aggregate power from `ra.power`.
 2. If `enabled=1b` and powered, adds `ra.transmitting` tag.
 3. If unpowered, removes `ra.transmitting`.
 

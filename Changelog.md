@@ -2,6 +2,19 @@
 
 This page mirrors key datapack milestones from the main project changelog.
 
+## Unreleased (2026-04-04)
+
+### Changed
+
+- Logic gates and wireless emitter migrated to direct `ra_lib:redstone/detect` usage.
+- Removed runtime dependency on legacy gate signal objectives (`ra.act_red`, `ra.inac_red`).
+- Removed placement-time legacy tag wiring for redstone sweep participation.
+
+### Docs
+
+- Rewrote gate and wireless wiki pages around the unified `ra.power` (`0..16`) model.
+- Updated architecture/contributor docs to reflect per-block redstone detection flow.
+
 ## 4.0.1 (2026-04-03)
 
 ### Added

@@ -127,9 +127,21 @@ This separation keeps user-edited values and transient machine state distinct.
 
 ### redstone/
 
-- `detect`: gathers power from multiple sources and updates directional power scoreboards.
+- `detect`: gathers power from multiple sources and updates both world-space and look-space power scoreboards.
 - `detect/*`: source-specific detectors (dust, repeater, comparator, lever, button, block, torch).
 - `clear`: resets tags and prior signal state before a new detection pass.
+
+Redstone output contract:
+
+- `ra.power`: aggregate max power (`0..16`)
+- world-space: `ra.power.north/south/east/west/up/down`
+- look-space: `ra.power.front/back/left/right/local_up/local_down`
+- `16` is reserved for superpower from direct powered repeater/comparator output
+
+Runtime usage note:
+
+- Gates and wireless emitter run `ra_lib:redstone/detect` directly inside their per-block process functions.
+- The old gate-wide signal sweep function is no longer part of active tick flow.
 
 ### inventory/
 
