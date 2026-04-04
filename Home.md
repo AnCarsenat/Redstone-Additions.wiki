@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/icon.png" alt="Redstone Additions V3" width="128">
 
-**Version:** 4.0.1  
+**Version:** 4.0.2  
 **Minecraft:** 1.21+  
 **Author:** [AnCarsenat](https://github.com/AnCarsenat)
 
@@ -12,7 +12,7 @@ Redstone Additions V3 is a vanilla datapack with modular systems for automation,
 
 This wiki is synced to the source layout in `redstone_additions_v3.0.0/data`.
 
-## What Is New In 4.0.1
+## What Is New In 4.0.2
 
 - Recipe and advancement progression cleanup.
 - Rendering and targeting reliability improvements for marker-driven displays.
