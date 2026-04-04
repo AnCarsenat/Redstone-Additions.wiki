@@ -9,11 +9,16 @@ This page mirrors key datapack milestones from the main project changelog.
 - Logic gates and wireless emitter migrated to direct `ra_lib:redstone/detect` usage.
 - Removed runtime dependency on legacy gate signal objectives (`ra.act_red`, `ra.inac_red`).
 - Removed placement-time legacy tag wiring for redstone sweep participation.
+- Data Handler text input flow now uses inventory-safe Input Form distribution.
+- Writable-book restore flow now uses dedicated slot/inventory/offhand helper functions.
+- Request-scoped dropped Input Form cleanup runs in scan and restore paths.
+- Removed obsolete writable-book helper files no longer used by active runtime paths.
 
 ### Docs
 
 - Rewrote gate and wireless wiki pages around the unified `ra.power` (`0..16`) model.
 - Updated architecture/contributor docs to reflect per-block redstone detection flow.
+- Updated Home, Block Reference, Developer Guide, and How It Works with Data Handler/input runtime details.
 
 ## 4.0.1 (2026-04-03)
 

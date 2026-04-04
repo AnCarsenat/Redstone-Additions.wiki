@@ -43,6 +43,7 @@ For lifecycle internals and marker architecture, see [How It Works](How-It-Works
 |---|---|---|---|
 | ra | Wrench | `ra:tools/wrench/give` | blaze_rod (orange dye model) |
 | ra | Creative Data Handler | `ra:tools/creative_data_handler/give` | blaze_rod (light_blue dye model) |
+| ra | Data Handler | `ra:tools/data_handler/give` | blaze_rod (light_blue dye model) |
 | ra | Goggles | `ra:tools/goggles/give` | leather_helmet |
 | ra_wireless | Redstone Remote | `ra_wireless:tools/remote/give` | blaze_rod (red dye model) |
 

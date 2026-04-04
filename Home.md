@@ -33,7 +33,7 @@ This wiki is synced to the source layout in `redstone_additions_v3.0.0/data`.
 Current pack totals (from give/recipe/tag registrations):
 
 - 28 placeable custom blocks
-- 4 tools (Wrench, Creative Data Handler, Goggles, Redstone Remote)
+- 5 tools (Wrench, Creative Data Handler, Data Handler, Goggles, Redstone Remote)
 
 ## Installation
 
@@ -75,6 +75,12 @@ Path example:
 - Item: blaze rod with custom model
 - Main use: inspect/edit `data.properties` on nearby custom block markers
 
+### Data Handler
+
+- Give: `/function ra:tools/data_handler/give`
+- Item: blaze rod with custom model
+- Main use: non-OP-friendly property editing menus with trigger actions and modular numeric/text input
+
 ### Goggles
 
 - Give: `/function ra:tools/goggles/give`
@@ -102,7 +108,7 @@ For the full internal pipeline, read [How It Works](How-It-Works).
 | Namespace | Role |
 |---|---|
 | `ra` | Core load/tick loop, tools, uninstall, placement dispatch |
-| `ra_lib` | Shared utilities (placement, orientation, redstone, inventory) |
+| `ra_lib` | Shared utilities (placement, orientation, redstone, inventory, input) |
 | `ra_lib_multiblock` | Multiblock assembly/validation/disassembly runtime |
 | `ra_gates` | Logic and timing blocks |
 | `ra_interactive` | Automation and utility machines |

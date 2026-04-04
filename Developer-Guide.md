@@ -26,6 +26,7 @@ Primary core functions:
 ### `ra:tick` responsibilities
 
 - Clears stale click tags.
+- Runs modular input session processing and Data Handler action processing.
 - Runs placement detection.
 - Dispatches module ticks.
 - Runs goggles scanning.
@@ -43,6 +44,7 @@ Calls module initializers:
 - `placement/init`
 - `inventory/init`
 - `redstone/init`
+- `input/init`
 
 ## placement
 
@@ -112,6 +114,29 @@ Key functions:
 `insert` uses loot insertion semantics for stack-safe behavior.
 `remove` is slot-aware and returns success/failure for machine logic.
 
+## input
+
+Key functions:
+
+- `ra_lib:input/session/create`
+- `ra_lib:input/router/select_backend`
+- `ra_lib:input/router/open`
+- `ra_lib:input/poll`
+- `ra_lib:input/consume`
+- `ra_lib:input/session/cleanup`
+
+Backends:
+
+- `trigger`: numeric input and range validation.
+- `writable_book`: text capture from page 1.
+
+Runtime behavior:
+
+- Per-request state is stored under `storage ra:input` (`sessions.req_<id>`).
+- `give_book_safe` only gives an Input Form when inventory has room.
+- Full inventory produces a red user warning and skips book give.
+- Dropped request books are cleaned through request-aware selectors.
+
 ## 3) Shared Multiblock Library: `ra_lib_multiblock`
 
 `ra_lib_multiblock` provides generic lifecycle management for all multiblock types.
@@ -176,7 +201,14 @@ Keep IDs consistent across:
 - type-specific property menus
 - internal data/status inspection helpers
 
-When adding new configurable properties, update CDH mappings and defaults.
+## Data Handler
+
+- non-OP-friendly property editing menu
+- Shift+RMB target scan for nearby custom markers
+- uses `ra_lib:input` backends for numeric and text property edits
+- supports pending-edit cancel flow and menu refresh cycle
+
+When adding new configurable properties, update CDH and Data Handler mappings/defaults.
 
 ## Goggles
 
@@ -225,7 +257,7 @@ After changes, run this minimum test set:
 2. Place each changed block once and verify marker tags.
 3. Break changed blocks and verify no orphan markers.
 4. Verify recipe output tags/custom_data.
-5. Test CDH edit operations on changed blocks.
+6. Test Data Handler and CDH edit operations on changed blocks, including full-inventory text-input warning behavior.
 6. Test goggles status rendering for changed blocks.
 7. For multiblocks, test both assemble and disassemble paths.
 
@@ -241,6 +273,7 @@ Useful selectors:
 - Missing placement handler registration.
 - Forgetting to remove one-time tags (for example `ra.new`).
 - Not updating CDH/goggles when adding new properties.
+- Not updating Data Handler input mapping when adding editable properties.
 - Multiblock setup data missing required fields in storage before assembly.
 - Assuming numeric wireless channels; runtime channels are string values.
 

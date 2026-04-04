@@ -14,10 +14,12 @@ flowchart TD
     B --> E[ra_lib_multiblock:init]
     B --> F[ra:tick]
     F --> G[Tool tag cleanup]
-    F --> H[ra:placement/detect_bats]
-    F --> I[Module ticks]
-    F --> J[Goggles scan]
-    F --> K[schedule ra:tick 1t]
+    F --> H[ra_lib:input/tick]
+    F --> I[ra:tools/data_handler/tick]
+    F --> J[ra:placement/detect_bats]
+    F --> K[Module ticks]
+    F --> L[Goggles scan]
+    F --> M[schedule ra:tick 1t]
 ```
 
 ## 1) Load Pipeline
@@ -38,10 +40,12 @@ Responsibilities:
 `ra:tick` is scheduled every tick and acts as the orchestrator:
 
 1. Clears stale click/active tool tags.
-2. Runs placement detection (`ra:placement/detect_bats`).
-3. Dispatches module ticks in fixed order.
-4. Runs goggles scan (`ra:tools/goggles/tick`).
-5. Re-schedules itself (`schedule function ra:tick 1t`).
+2. Runs modular input sessions (`ra_lib:input/tick`).
+3. Runs Data Handler action/pending processing (`ra:tools/data_handler/tick`).
+4. Runs placement detection (`ra:placement/detect_bats`).
+5. Dispatches module ticks in fixed order.
+6. Runs goggles scan (`ra:tools/goggles/tick`).
+7. Re-schedules itself (`schedule function ra:tick 1t`).
 
 This architecture keeps all state transitions deterministic and centralized.
 
@@ -149,6 +153,23 @@ Runtime usage note:
 - `remove`: macro-based counted removal from container slots.
 - `clear`: reset helper for temporary inventory storage states.
 
+### input/
+
+- `init`: creates input objectives and initializes session storage roots.
+- `tick`: advances active sessions each tick via selected backend router.
+- `poll` / `consume`: runtime API used by Data Handler pending-edit flow.
+
+Backends:
+
+- `trigger`: numeric input submit/validation flow.
+- `writable_book`: text capture flow from temporary Input Form book.
+
+Safety behavior:
+
+- `give_book_safe` prevents giving books when inventory is full and emits a red warning.
+- `kill_dropped_req` clears dropped request books using request-aware matching.
+- cleanup/restore paths return the original held item state after text submission or cancel.
+
 ## 6) Tool Runtime
 
 ## Wrench
@@ -166,6 +187,13 @@ Property editor for marker entities:
 - Detects target marker and writes targeting state to storage.
 - Enumerates/edit properties through dedicated property functions.
 - Uses tellraw-driven interaction menus for edit operations.
+
+## Data Handler
+
+- Detects nearby target marker on Shift+RMB and opens trigger-driven edit menu.
+- Routes numeric and text edits through `ra_lib:input` session APIs.
+- Applies consumed values back into marker `data.properties` and refreshes menu.
+- Supports explicit pending-edit cancel without requiring op-level raw `/data` edits.
 
 ## Goggles
 
