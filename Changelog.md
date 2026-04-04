@@ -2,7 +2,7 @@
 
 This page mirrors key datapack milestones from the main project changelog.
 
-## 4.0.2 (2026-04-04)
+## v5.0.0 (2026-04-04)
 
 ### Changed
 
@@ -20,7 +20,7 @@ This page mirrors key datapack milestones from the main project changelog.
 - Updated architecture/contributor docs to reflect per-block redstone detection flow.
 - Updated Home, Block Reference, Developer Guide, and How It Works with Data Handler/input runtime details.
 
-## 4.0.1 (2026-04-03)
+## v5.0.0 (2026-04-03)
 
 ### Added
 
@@ -31,14 +31,14 @@ This page mirrors key datapack milestones from the main project changelog.
 
 - Recipe and progression cleanup across redstone component recipes.
 - Unified Delayer/Extender/Shortener recipe path around quartz block progression.
-- README and changelog documentation refresh for the 4.0.1 release.
+- README and changelog documentation refresh for the v5.0.0 release.
 
 ### Fixed
 
 - Fixed remote advancement criteria mismatch.
 - Fixed Blast Forge text clipping inside the forge.
 
-## 4.0.0 (2026-02-24)
+## v5.0.0 (2026-02-24)
 
 ### Added
 
@@ -60,24 +60,24 @@ This page mirrors key datapack milestones from the main project changelog.
 - Removed stray namespace-local `pack.mcmeta` file.
 - Fixed duplicated/misaligned objective setup and version references.
 
-## 3.3.0 (2026-02-23)
+## v5.0.0 (2026-02-23)
 
 - Macro-based multiblock directional architecture.
 - Marker data initialization reliability improvements.
 - Blast Forge structure and recipe updates.
 
-## 3.2.0 (2026-02-23)
+## v5.0.0 (2026-02-23)
 
 - Multiblock data model normalization (`inputs`, `outputs`, `properties`, `controls`).
 - Blast Forge IO and structure refactor.
 
-## 3.1.0 (2026-02-23)
+## v5.0.0 (2026-02-23)
 
 - Introduced `ra_lib_multiblock` and `ra_multiblock` module foundations.
 - Added multiblock bases and initial wrench assembly support.
 - Switched wireless channels from numeric to string identifiers.
 
-## 3.0.0 (Initial)
+## v5.0.0 (Initial)
 
 - Initial release of core modules, tools, and custom block families.
 

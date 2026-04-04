@@ -1,6 +1,6 @@
 # Developer Guide
 
-This guide documents implementation architecture and contributor workflow for `v4.0.2`.
+This guide documents implementation architecture and contributor workflow for `v5.0.0`.
 
 If you want conceptual runtime flow first, start with [How It Works](How-It-Works). This page is focused on engineering-level extension and maintenance work.
 
