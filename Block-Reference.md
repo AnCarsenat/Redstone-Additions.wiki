@@ -30,6 +30,22 @@ For lifecycle internals and marker architecture, see [How It Works](How-It-Works
 | ra_sensors | tag_remover | Tag Remover | red_glazed_terracotta | Yes |
 | ra_wireless | emitter | Wireless Emitter | end_stone_bricks | Yes |
 | ra_wireless | receiver | Wireless Receiver | purpur_block | Yes |
+| ra_wires | liquid_pipe (copper) | Copper Liquid Pipe | orange_stained_glass_pane | Yes (`liquid_pipe_copper.json`) |
+| ra_wires | liquid_pipe (netherite) | Netherite Liquid Pipe | black_stained_glass_pane | Yes (`liquid_pipe_netherite.json`) |
+| ra_wires | liquid_tank | Liquid Tank | copper_block | Yes |
+| ra_wires | liquid_pump | Liquid Pump | dispenser | Yes |
+| ra_wires | liquid_valve | Liquid Valve | cut_copper | Yes |
+| ra_wires | liquid_drain | Liquid Drain | dropper | Yes |
+| ra_wires | gas_pipe (copper) | Copper Gas Pipe | light_gray_stained_glass_pane | Yes (`gas_pipe_copper.json`) |
+| ra_wires | gas_pipe (netherite) | Netherite Gas Pipe | gray_stained_glass_pane | Yes (`gas_pipe_netherite.json`) |
+| ra_wires | gas_tank | Gas Tank | iron_block | Yes |
+| ra_wires | gas_pump | Gas Pump | smoker | Yes |
+| ra_wires | gas_valve | Gas Valve | smooth_basalt | Yes |
+| ra_wires | electric_wire (copper) | Copper Electric Wire | mud_brick_wall | Yes (`electric_wire_copper.json`) |
+| ra_wires | electric_wire (netherite) | Netherite Electric Wire | polished_blackstone_wall | Yes (`electric_wire_netherite.json`) |
+| ra_wires | electric_generator | EU Generator | blast_furnace | Yes |
+| ra_wires | electric_consumer | EU Consumer | observer | Yes |
+| ra_wires | electric_switch | EU Switch | redstone_lamp | Yes |
 | ra_chunk_loader | chunk_loader | Chunk Loader | lodestone | Yes |
 | ra_multiblock | copper_base | Copper Multiblock Base | copper_block | Yes |
 | ra_multiblock | iron_base | Iron Multiblock Base | iron_block | Yes |

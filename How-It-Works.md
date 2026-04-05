@@ -31,7 +31,7 @@ Responsibilities:
 - Creates shared scoreboards for editing and runtime bookkeeping.
 - Initializes shared temporary storage `ra:temp`.
 - Initializes shared libraries via `ra_lib:init`.
-- Initializes gameplay namespaces (`ra_interactive`, `ra_sensors`, `ra_gates`, `ra_wireless`, `ra_chunk_loader`, `ra_multiblock`).
+- Initializes gameplay namespaces (`ra_interactive`, `ra_sensors`, `ra_gates`, `ra_wireless`, `ra_wires`, `ra_chunk_loader`, `ra_multiblock`).
 - Initializes multiblock library state via `ra_lib_multiblock:init`.
 - Starts the recurring tick loop by calling `ra:tick`.
 
@@ -234,7 +234,7 @@ Core functions:
 - `ra`: orchestrator, placement detection, tools, uninstall.
 - `ra_lib`: shared generic systems.
 - `ra_lib_multiblock`: shared multiblock runtime.
-- `ra_interactive`, `ra_gates`, `ra_sensors`, `ra_wireless`, `ra_chunk_loader`: module behavior.
+- `ra_interactive`, `ra_gates`, `ra_sensors`, `ra_wireless`, `ra_wires`, `ra_chunk_loader`: module behavior.
 - `ra_multiblock`: concrete multiblock structures and base blocks.
 - `ra_advancements`: progression triggers/unlocks.
 

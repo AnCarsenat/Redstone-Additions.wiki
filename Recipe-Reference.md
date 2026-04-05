@@ -44,6 +44,25 @@ Note: `item_pipe` currently has no recipe file in this version.
 - `receiver.json`
 - `remote.json`
 
+## Transport Networks (`ra_wires`)
+
+- `liquid_pipe_copper.json`
+- `liquid_pipe_netherite.json`
+- `liquid_tank.json`
+- `liquid_pump.json`
+- `liquid_valve.json`
+- `liquid_drain.json`
+- `gas_pipe_copper.json`
+- `gas_pipe_netherite.json`
+- `gas_tank.json`
+- `gas_pump.json`
+- `gas_valve.json`
+- `electric_wire_copper.json`
+- `electric_wire_netherite.json`
+- `electric_generator.json`
+- `electric_consumer.json`
+- `electric_switch.json`
+
 ## Multiblock Bases (`ra_multiblock`)
 
 - `copper_base.json`
