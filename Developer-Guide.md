@@ -1,6 +1,6 @@
 # Developer Guide
 
-This guide documents implementation architecture and contributor workflow for `v5.0.0`.
+This guide documents implementation architecture and contributor workflow for `v5.1.0`.
 
 If you want conceptual runtime flow first, start with [How It Works](How-It-Works). This page is focused on engineering-level extension and maintenance work.
 
@@ -13,6 +13,8 @@ Primary core functions:
 - `ra:give_all_items`
 - `ra:uninstall`
 
+`ra:give_all_items` now delegates to `ra:items/bundles/give_all`, which gives categorized prefilled bundles directly.
+
 `minecraft:load` points to `ra:load`.
 
 ### `ra:load` responsibilities
@@ -20,7 +22,7 @@ Primary core functions:
 - Initializes trigger and runtime scoreboards.
 - Seeds shared storage in `ra:temp`.
 - Initializes `ra_lib` and `ra_lib_multiblock`.
-- Initializes all gameplay namespaces.
+- Initializes all gameplay namespaces, including `ra_wires` transport networks.
 - Starts main tick loop.
 
 ### `ra:tick` responsibilities
@@ -113,6 +115,14 @@ Key functions:
 
 `insert` uses loot insertion semantics for stack-safe behavior.
 `remove` is slot-aware and returns success/failure for machine logic.
+
+## transport
+
+Key function:
+
+- `ra_lib:transport/update_connection_status`
+
+This helper computes immediate neighbor connectivity for transport nodes and writes compact status fields used by module visuals and goggles diagnostics.
 
 ## input
 
@@ -216,6 +226,11 @@ When adding new configurable properties, update CDH and Data Handler mappings/de
 - renders billboards from status fields
 - refreshes in timed batches
 
+`ra_wires` adds a goggles tinkering path:
+
+- Sneak + goggles in main hand toggles nearest transport block state.
+- On liquid/gas source blocks, tinkering cycles configured medium IDs.
+
 When adding new status fields, update goggles scan/status handlers.
 
 ## 6) Contributor Workflow
@@ -237,7 +252,7 @@ Use this sequence for safe feature delivery.
 2. Placement handler returns `1` only for matching bats.
 3. Block tick includes break detection and cleanup.
 4. On-break drop reproduces the same item signature.
-5. Block appears in module `give_all` and global `ra:give_all_items` where expected.
+5. Block appears in module `give_all` and in the correct namespace bundle from `ra:give_all_items`.
 6. Recipe and advancement IDs align.
 
 ## New Multiblock Checklist (Practical)

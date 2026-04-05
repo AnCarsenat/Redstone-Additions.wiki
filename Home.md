@@ -2,22 +2,22 @@
 
 <img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/icon.png" alt="Redstone Additions V3" width="128">
 
-**Version:** v5.0.0  
+**Version:** v5.1.0  
 **Minecraft:** 1.21+  
 **Author:** [AnCarsenat](https://github.com/AnCarsenat)
 
 ---
 
-Redstone Additions V3 is a vanilla datapack with modular systems for automation, redstone logic, sensors, wireless signaling, chunk control, and multiblock infrastructure.
+Redstone Additions V3 is a vanilla datapack with modular systems for automation, redstone logic, sensors, wireless signaling, chunk control, multiblock infrastructure, and transport networks.
 
 This wiki is synced to the source layout in `redstone_additions_v3.0.0/data`.
 
-## What Is New In v5.0.0
+## What Is New In v5.1.0
 
-- Recipe and advancement progression cleanup.
-- Rendering and targeting reliability improvements for marker-driven displays.
-- Stability updates for selector-heavy runtime paths.
-- Full wiki rewrite with architecture-first documentation.
+- New `ra_wires` namespace with liquid pipes, gas pipes, and electric wires.
+- Added liquid drain block with fallback particle/status behavior when no source can be drained.
+- Added goggles tinkering for transport blocks (toggle enabled states and cycle source medium IDs).
+- Added full recipe and advancement coverage for transport and EU network blocks.
 
 ## Feature Map
 
@@ -27,12 +27,13 @@ This wiki is synced to the source layout in `redstone_additions_v3.0.0/data`.
 | [Interactive Machines](Interactive-Machines) | `ra_interactive` | 11 machine blocks (automation, transport, utility, messaging) |
 | [Sensors](Sensors) | `ra_sensors` | 3 detection/tagging blocks |
 | [Wireless Redstone](Wireless-Redstone) | `ra_wireless` | Emitter, Receiver, and Remote tool |
+| [Transport Networks](Transport-Networks) | `ra_wires` | 16 transport/electric blocks with liquid, gas, and EU flow |
 | [Chunk Loader](Chunk-Loader) | `ra_chunk_loader` | 1 force-load block |
 | [Multiblocks](Multiblocks) | `ra_multiblock`, `ra_lib_multiblock` | 5 base tiers plus assembled structures |
 
 Current pack totals (from give/recipe/tag registrations):
 
-- 28 placeable custom blocks
+- 44 placeable custom blocks
 - 5 tools (Wrench, Creative Data Handler, Data Handler, Goggles, Redstone Remote)
 
 ## Installation
@@ -40,7 +41,7 @@ Current pack totals (from give/recipe/tag registrations):
 1. Download from [Modrinth](https://modrinth.com/datapack/redstone-additions-v3) or clone from GitHub.
 2. Place `redstone_additions_v3.0.0` in your world datapacks folder.
 3. Run `/reload`.
-4. Run `/function ra:give_all_items` for a full test kit.
+4. Run `/function ra:give_all_items` for the categorized namespace bundle kit.
 
 Path example:
 
@@ -52,11 +53,13 @@ Path example:
 
 | Command | Purpose |
 |---|---|
-| `/function ra:give_all_items` | Give all tools and block items |
+| `/function ra:give_all_items` | Give one prefilled bundle per namespace |
+| `/function ra:items/bundles/give_all` | Direct entrypoint for the categorized bundle kit |
 | `/function ra_interactive:items/give_all` | Interactive machines |
 | `/function ra_gates:items/give_all` | Gates and timing blocks |
 | `/function ra_sensors:items/give_all` | Sensor blocks |
 | `/function ra_wireless:items/give_all` | Wireless blocks and remote |
+| `/function ra_wires:items/give_all` | Transport pipes, drains, and EU blocks |
 | `/function ra_chunk_loader:items/give_all` | Chunk loader |
 | `/function ra_multiblock:blocks/give_all` | Multiblock bases |
 | `/function ra:uninstall` | Opens uninstall confirmation dialog |
@@ -114,12 +117,14 @@ For the full internal pipeline, read [How It Works](How-It-Works).
 | `ra_interactive` | Automation and utility machines |
 | `ra_sensors` | Entity detection and tag operations |
 | `ra_wireless` | Channel-based signal transmission |
+| `ra_wires` | Liquid/gas/EU transport, network transfer, and goggles tinkering |
 | `ra_chunk_loader` | Force-load control block |
 | `ra_multiblock` | Base tiers and concrete multiblock implementations |
 | `ra_advancements` | Advancements for progression/unlock flow |
 
 ## Reference Pages
 
+- [Transport Networks](Transport-Networks)
 - [How It Works](How-It-Works)
 - [Block Reference](Block-Reference)
 - [Recipe Reference](Recipe-Reference)

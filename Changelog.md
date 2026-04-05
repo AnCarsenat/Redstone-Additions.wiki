@@ -2,6 +2,42 @@
 
 This page mirrors key datapack milestones from the main project changelog.
 
+## Unreleased (2026-04-05)
+
+### Changed
+
+- `ra:give_all_items` now gives categorized namespace bundles directly instead of loose item spam.
+- Added `ra:items/bundles/give_all` as the direct bundle-kit entrypoint.
+- Each gameplay namespace now has a prefilled bundle for faster test access.
+
+### Docs
+
+- Updated Home and Developer Guide command notes for the namespace bundle kit flow.
+
+## v5.1.0 (2026-04-05)
+
+### Added
+
+- New `ra_wires` module for transport/electric gameplay.
+- Liquid network blocks: copper/netherite pipes, tank, pump, valve, and drain.
+- Gas network blocks: copper/netherite pipes, tank, pump, and valve.
+- Electric network blocks: copper/netherite wires, EU generator, EU consumer, and EU switch.
+- Shared transport helper `ra_lib:transport/update_connection_status` for neighbor status updates.
+- Goggles transport overlays and sneaking tinker interactions for nearest `ra_wires` block.
+- Full recipe unlock advancements and get-item advancements for all `ra_wires` items.
+
+### Changed
+
+- Core load/tick and give-all flows now dispatch `ra_wires`.
+- Placement handler registry now includes `ra_wires:blocks/handle_placement`.
+- Uninstall flow now removes `ra_wires` scoreboards, tags, and storage state.
+- Wiki and developer docs now include transport network architecture and extension notes.
+
+### Fixed
+
+- Corrected transport score-match syntax in liquid/gas transfer logic.
+- Added explicit liquid drain fallback states and particles when world drain is not possible.
+
 ## v5.0.0 (2026-04-04)
 
 ### Changed
