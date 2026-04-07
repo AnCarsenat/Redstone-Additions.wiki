@@ -8,7 +8,7 @@
 
 ---
 
-Redstone Additions V3 is a vanilla datapack with modular systems for automation, redstone logic, sensors, wireless signaling, chunk control, multiblock infrastructure, and transport networks.
+Redstone Additions V3 is a vanilla datapack with modular systems for automation, storage, redstone logic, sensors, wireless signaling, chunk control, multiblock infrastructure, and transport networks.
 
 This wiki is synced to the source layout in `redstone_additions_v3.0.0/data`.
 
@@ -18,6 +18,8 @@ This wiki is synced to the source layout in `redstone_additions_v3.0.0/data`.
 - Added liquid drain block with fallback particle/status behavior when no source can be drained.
 - Added goggles tinkering for transport blocks (toggle enabled states and cycle source medium IDs).
 - Added full recipe and advancement coverage for transport and EU network blocks.
+- Main branch now includes `ra_storage` with Boxer, Unboxer, and Storage Box workflows.
+- Goggles module `draw_displays` wrappers were removed and inlined into core scanner functions.
 
 ## Feature Map
 
@@ -25,6 +27,7 @@ This wiki is synced to the source layout in `redstone_additions_v3.0.0/data`.
 |---|---|---|
 | [Logic Gates](Logic-Gates) | `ra_gates` | 6 logic/timing blocks (UNI Gate, Clock, Delayer, Extender, Randomizer, Shortener) |
 | [Interactive Machines](Interactive-Machines) | `ra_interactive` | 11 machine blocks (automation, transport, utility, messaging) |
+| Storage | `ra_storage` | Boxer + Unboxer block pair and storage-box item flow |
 | [Sensors](Sensors) | `ra_sensors` | 3 detection/tagging blocks |
 | [Wireless Redstone](Wireless-Redstone) | `ra_wireless` | Emitter, Receiver, and Remote tool |
 | [Transport Networks](Transport-Networks) | `ra_wires` | 16 transport/electric blocks with liquid, gas, and EU flow |
@@ -33,7 +36,7 @@ This wiki is synced to the source layout in `redstone_additions_v3.0.0/data`.
 
 Current pack totals (from give/recipe/tag registrations):
 
-- 44 placeable custom blocks
+- 46 placeable custom blocks
 - 5 tools (Wrench, Creative Data Handler, Data Handler, Goggles, Redstone Remote)
 
 ## Installation
@@ -55,7 +58,9 @@ Path example:
 |---|---|
 | `/function ra:give_all_items` | Give one prefilled bundle per namespace |
 | `/function ra:items/bundles/give_all` | Direct entrypoint for the categorized bundle kit |
+| `/function ra:items/bundles/give_storage_bundle` | Give only the storage namespace bundle |
 | `/function ra_interactive:items/give_all` | Interactive machines |
+| `/function ra_storage:items/give_all` | Storage blocks and storage-box item |
 | `/function ra_gates:items/give_all` | Gates and timing blocks |
 | `/function ra_sensors:items/give_all` | Sensor blocks |
 | `/function ra_wireless:items/give_all` | Wireless blocks and remote |
@@ -115,6 +120,7 @@ For the full internal pipeline, read [How It Works](How-It-Works).
 | `ra_lib_multiblock` | Multiblock assembly/validation/disassembly runtime |
 | `ra_gates` | Logic and timing blocks |
 | `ra_interactive` | Automation and utility machines |
+| `ra_storage` | Boxer/Unboxer automation and storage-box data flow |
 | `ra_sensors` | Entity detection and tag operations |
 | `ra_wireless` | Channel-based signal transmission |
 | `ra_wires` | Liquid/gas/EU transport, network transfer, and goggles tinkering |

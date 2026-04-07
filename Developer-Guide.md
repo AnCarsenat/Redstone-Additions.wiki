@@ -22,7 +22,7 @@ Primary core functions:
 - Initializes trigger and runtime scoreboards.
 - Seeds shared storage in `ra:temp`.
 - Initializes `ra_lib` and `ra_lib_multiblock`.
-- Initializes all gameplay namespaces, including `ra_wires` transport networks.
+- Initializes all gameplay namespaces, including `ra_storage` and `ra_wires` transport networks.
 - Starts main tick loop.
 
 ### `ra:tick` responsibilities
@@ -225,12 +225,14 @@ When adding new configurable properties, update CDH and Data Handler mappings/de
 - scans nearby custom markers and multiblocks
 - renders billboards from block-defined info profiles
 - refreshes in timed batches
+- module-level `goggles/draw_displays` wrappers were removed; dispatch now lives directly in `ra:tools/goggles/scan_blocks` and `ra:tools/goggles/scan_multiblocks`
 
 Block-defined billboard contract:
 
 - Each block now decides if it renders overlay info by writing config in `storage ra:temp billboard` before calling `ra:tools/goggles/billboard/handle_billboard`.
 - Supported fields: `name`, `show_name` (`1b`), `show_status` (`1b`), optional `name_x`, `name_y`, `name_z`, `name_scale`.
-- If neither `show_name` nor `show_status` is set, no billboard is rendered for that block.
+- If neither `show_name` nor `show_status` is set but `name` exists, the handler defaults to name rendering for backward compatibility.
+- If neither flag is set and no `name` is present, no billboard is rendered for that block.
 - Use this to keep low-information blocks clean while enabling richer overlays on data-heavy blocks.
 
 `ra_wires` adds a goggles tinkering path:

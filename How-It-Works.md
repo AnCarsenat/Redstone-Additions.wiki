@@ -31,7 +31,7 @@ Responsibilities:
 - Creates shared scoreboards for editing and runtime bookkeeping.
 - Initializes shared temporary storage `ra:temp`.
 - Initializes shared libraries via `ra_lib:init`.
-- Initializes gameplay namespaces (`ra_interactive`, `ra_sensors`, `ra_gates`, `ra_wireless`, `ra_wires`, `ra_chunk_loader`, `ra_multiblock`).
+- Initializes gameplay namespaces (`ra_interactive`, `ra_storage`, `ra_sensors`, `ra_gates`, `ra_wireless`, `ra_wires`, `ra_chunk_loader`, `ra_multiblock`).
 - Initializes multiblock library state via `ra_lib_multiblock:init`.
 - Starts the recurring tick loop by calling `ra:tick`.
 
@@ -202,13 +202,15 @@ Status overlay system:
 - Detects players wearing/holding goggles.
 - Throttles scans on timer (every 40 ticks).
 - Clears old billboards each cycle.
-- Scans nearby blocks/multiblocks and renders status billboards only for blocks that opt in.
+- Scans nearby blocks/multiblocks through centralized scanners (`ra:tools/goggles/scan_blocks` and `ra:tools/goggles/scan_multiblocks`).
+- Renders status billboards only for blocks that opt in.
 
 Block-level rendering control:
 
 - Block draw handlers populate `storage ra:temp billboard` and call `ra:tools/goggles/billboard/handle_billboard`.
 - `show_name` and `show_status` are explicit opt-in flags.
-- Blocks with no explicit flags now render no generic "name-only" billboard.
+- If neither flag is set but `name` exists, the handler defaults to name rendering for backward compatibility.
+- If neither flag nor `name` is present, no billboard is rendered.
 - This keeps overlays focused on blocks that expose meaningful runtime data.
 
 ## 7) Multiblock Lifecycle (`ra_lib_multiblock`)
@@ -241,7 +243,7 @@ Core functions:
 - `ra`: orchestrator, placement detection, tools, uninstall.
 - `ra_lib`: shared generic systems.
 - `ra_lib_multiblock`: shared multiblock runtime.
-- `ra_interactive`, `ra_gates`, `ra_sensors`, `ra_wireless`, `ra_wires`, `ra_chunk_loader`: module behavior.
+- `ra_interactive`, `ra_storage`, `ra_gates`, `ra_sensors`, `ra_wireless`, `ra_wires`, `ra_chunk_loader`: module behavior.
 - `ra_multiblock`: concrete multiblock structures and base blocks.
 - `ra_advancements`: progression triggers/unlocks.
 

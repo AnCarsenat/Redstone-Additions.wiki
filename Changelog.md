@@ -2,19 +2,34 @@
 
 This page mirrors key datapack milestones from the main project changelog.
 
-## Unreleased (2026-04-05)
+## Unreleased (2026-04-07)
+
+### Added
+
+- New `ra_storage` namespace with Boxer/Unboxer runtime, recipes, and storage-box workflows.
+- Added `ra:items/bundles/give_storage_bundle` for direct storage bundle handout.
 
 ### Changed
 
+- Core load/tick now initialize and dispatch `ra_storage`.
+- Placement handler registry now includes Boxer and Unboxer.
+- Creative Data Handler now identifies Boxer and Unboxer markers by name.
+- Goggles module `draw_displays` wrappers were removed; dispatch is now centralized in `ra:tools/goggles/scan_blocks` and `ra:tools/goggles/scan_multiblocks`.
+- Sensor goggles wrapper files were inlined into the core scanner flow.
 - `ra:give_all_items` now gives categorized namespace bundles directly instead of loose item spam.
 - Added `ra:items/bundles/give_all` as the direct bundle-kit entrypoint.
 - Each gameplay namespace now has a prefilled bundle for faster test access.
 - Goggles overlays are now block-defined: billboards render only when blocks explicitly opt in via `show_name` / `show_status`.
 
+### Fixed
+
+- Restored backward-compatible goggles name rendering when callers only provide `billboard.name`.
+- Removed UTF-8 BOM from refactored tick functions to prevent line-1 parse failures on reload.
+
 ### Docs
 
-- Updated Home and Developer Guide command notes for the namespace bundle kit flow.
-- Updated architecture docs for the new block-defined goggles info contract.
+- Updated Home and Developer Guide command notes for storage namespace/bundle coverage.
+- Updated architecture docs for centralized goggles scanner dispatch and compatibility behavior.
 
 ## v5.1.0 (2026-04-05)
 

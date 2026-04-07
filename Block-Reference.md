@@ -25,6 +25,8 @@ For lifecycle internals and marker architecture, see [How It Works](How-It-Works
 | ra_interactive | infinite_lava_cauldron | Infinite Lava Cauldron | cauldron | Yes |
 | ra_interactive | infinite_snow_cauldron | Infinite Snow Cauldron | cauldron | Yes |
 | ra_interactive | message_block | Message Block | note_block | Yes (`message.json`) |
+| ra_storage | boxer | Boxer | dropper | Yes |
+| ra_storage | unboxer | Unboxer | dispenser | Yes |
 | ra_sensors | entity_detector | Entity Detector | waxed_chiseled_copper | Yes |
 | ra_sensors | tag_adder | Tag Adder | green_glazed_terracotta | Yes |
 | ra_sensors | tag_remover | Tag Remover | red_glazed_terracotta | Yes |
