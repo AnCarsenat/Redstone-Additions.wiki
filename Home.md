@@ -2,7 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/AnCarsenat/Redstone-Additions-V3/main/icon.png" alt="Redstone Additions V3" width="128">
 
-**Version:** v5.1.0  
+**Version:** v5.1.1  
 **Minecraft:** 1.21+  
 **Author:** [AnCarsenat](https://github.com/AnCarsenat)
 
@@ -12,13 +12,13 @@ Redstone Additions V3 is a vanilla datapack with modular systems for automation,
 
 This wiki is synced to the source layout in `redstone_additions_v3.0.0/data`.
 
-## What Is New In v5.1.0
+## What Is New In v5.1.1
 
 - New `ra_wires` namespace with liquid pipes, gas pipes, and electric wires.
 - Added liquid drain block with fallback particle/status behavior when no source can be drained.
 - Added goggles tinkering for transport blocks (toggle enabled states and cycle source medium IDs).
 - Added full recipe and advancement coverage for transport and EU network blocks.
-- Main branch now includes `ra_storage` with Boxer, Unboxer, and Storage Box workflows.
+- Main branch now includes `ra_storage` with Boxer, Unboxer, and Item Crate workflows.
 - Goggles module `draw_displays` wrappers were removed and inlined into core scanner functions.
 
 ## Feature Map

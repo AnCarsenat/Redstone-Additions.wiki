@@ -31,7 +31,7 @@ This page mirrors key datapack milestones from the main project changelog.
 - Updated Home and Developer Guide command notes for storage namespace/bundle coverage.
 - Updated architecture docs for centralized goggles scanner dispatch and compatibility behavior.
 
-## v5.1.0 (2026-04-05)
+## v5.1.1 (2026-04-05)
 
 ### Added
 
@@ -55,7 +55,7 @@ This page mirrors key datapack milestones from the main project changelog.
 - Corrected transport score-match syntax in liquid/gas transfer logic.
 - Added explicit liquid drain fallback states and particles when world drain is not possible.
 
-## v5.1.0 (2026-04-04)
+## v5.1.1 (2026-04-04)
 
 ### Changed
 
@@ -73,7 +73,7 @@ This page mirrors key datapack milestones from the main project changelog.
 - Updated architecture/contributor docs to reflect per-block redstone detection flow.
 - Updated Home, Block Reference, Developer Guide, and How It Works with Data Handler/input runtime details.
 
-## v5.1.0 (2026-04-03)
+## v5.1.1 (2026-04-03)
 
 ### Added
 
@@ -84,14 +84,14 @@ This page mirrors key datapack milestones from the main project changelog.
 
 - Recipe and progression cleanup across redstone component recipes.
 - Unified Delayer/Extender/Shortener recipe path around quartz block progression.
-- README and changelog documentation refresh for the v5.1.0 release.
+- README and changelog documentation refresh for the v5.1.1 release.
 
 ### Fixed
 
 - Fixed remote advancement criteria mismatch.
 - Fixed Blast Forge text clipping inside the forge.
 
-## v5.1.0 (2026-02-24)
+## v5.1.1 (2026-02-24)
 
 ### Added
 
@@ -113,24 +113,24 @@ This page mirrors key datapack milestones from the main project changelog.
 - Removed stray namespace-local `pack.mcmeta` file.
 - Fixed duplicated/misaligned objective setup and version references.
 
-## v5.1.0 (2026-02-23)
+## v5.1.1 (2026-02-23)
 
 - Macro-based multiblock directional architecture.
 - Marker data initialization reliability improvements.
 - Blast Forge structure and recipe updates.
 
-## v5.1.0 (2026-02-23)
+## v5.1.1 (2026-02-23)
 
 - Multiblock data model normalization (`inputs`, `outputs`, `properties`, `controls`).
 - Blast Forge IO and structure refactor.
 
-## v5.1.0 (2026-02-23)
+## v5.1.1 (2026-02-23)
 
 - Introduced `ra_lib_multiblock` and `ra_multiblock` module foundations.
 - Added multiblock bases and initial wrench assembly support.
 - Switched wireless channels from numeric to string identifiers.
 
-## v5.1.0 (Initial)
+## v5.1.1 (Initial)
 
 - Initial release of core modules, tools, and custom block families.
 
