@@ -202,7 +202,14 @@ Status overlay system:
 - Detects players wearing/holding goggles.
 - Throttles scans on timer (every 40 ticks).
 - Clears old billboards each cycle.
-- Scans nearby blocks/multiblocks and renders status billboards.
+- Scans nearby blocks/multiblocks and renders status billboards only for blocks that opt in.
+
+Block-level rendering control:
+
+- Block draw handlers populate `storage ra:temp billboard` and call `ra:tools/goggles/billboard/handle_billboard`.
+- `show_name` and `show_status` are explicit opt-in flags.
+- Blocks with no explicit flags now render no generic "name-only" billboard.
+- This keeps overlays focused on blocks that expose meaningful runtime data.
 
 ## 7) Multiblock Lifecycle (`ra_lib_multiblock`)
 

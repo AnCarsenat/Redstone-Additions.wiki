@@ -9,10 +9,12 @@ This page mirrors key datapack milestones from the main project changelog.
 - `ra:give_all_items` now gives categorized namespace bundles directly instead of loose item spam.
 - Added `ra:items/bundles/give_all` as the direct bundle-kit entrypoint.
 - Each gameplay namespace now has a prefilled bundle for faster test access.
+- Goggles overlays are now block-defined: billboards render only when blocks explicitly opt in via `show_name` / `show_status`.
 
 ### Docs
 
 - Updated Home and Developer Guide command notes for the namespace bundle kit flow.
+- Updated architecture docs for the new block-defined goggles info contract.
 
 ## v5.1.0 (2026-04-05)
 
@@ -38,7 +40,7 @@ This page mirrors key datapack milestones from the main project changelog.
 - Corrected transport score-match syntax in liquid/gas transfer logic.
 - Added explicit liquid drain fallback states and particles when world drain is not possible.
 
-## v5.0.0 (2026-04-04)
+## v5.1.0 (2026-04-04)
 
 ### Changed
 
@@ -56,7 +58,7 @@ This page mirrors key datapack milestones from the main project changelog.
 - Updated architecture/contributor docs to reflect per-block redstone detection flow.
 - Updated Home, Block Reference, Developer Guide, and How It Works with Data Handler/input runtime details.
 
-## v5.0.0 (2026-04-03)
+## v5.1.0 (2026-04-03)
 
 ### Added
 
@@ -67,14 +69,14 @@ This page mirrors key datapack milestones from the main project changelog.
 
 - Recipe and progression cleanup across redstone component recipes.
 - Unified Delayer/Extender/Shortener recipe path around quartz block progression.
-- README and changelog documentation refresh for the v5.0.0 release.
+- README and changelog documentation refresh for the v5.1.0 release.
 
 ### Fixed
 
 - Fixed remote advancement criteria mismatch.
 - Fixed Blast Forge text clipping inside the forge.
 
-## v5.0.0 (2026-02-24)
+## v5.1.0 (2026-02-24)
 
 ### Added
 
@@ -96,24 +98,24 @@ This page mirrors key datapack milestones from the main project changelog.
 - Removed stray namespace-local `pack.mcmeta` file.
 - Fixed duplicated/misaligned objective setup and version references.
 
-## v5.0.0 (2026-02-23)
+## v5.1.0 (2026-02-23)
 
 - Macro-based multiblock directional architecture.
 - Marker data initialization reliability improvements.
 - Blast Forge structure and recipe updates.
 
-## v5.0.0 (2026-02-23)
+## v5.1.0 (2026-02-23)
 
 - Multiblock data model normalization (`inputs`, `outputs`, `properties`, `controls`).
 - Blast Forge IO and structure refactor.
 
-## v5.0.0 (2026-02-23)
+## v5.1.0 (2026-02-23)
 
 - Introduced `ra_lib_multiblock` and `ra_multiblock` module foundations.
 - Added multiblock bases and initial wrench assembly support.
 - Switched wireless channels from numeric to string identifiers.
 
-## v5.0.0 (Initial)
+## v5.1.0 (Initial)
 
 - Initial release of core modules, tools, and custom block families.
 

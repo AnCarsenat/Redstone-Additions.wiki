@@ -223,8 +223,15 @@ When adding new configurable properties, update CDH and Data Handler mappings/de
 ## Goggles
 
 - scans nearby custom markers and multiblocks
-- renders billboards from status fields
+- renders billboards from block-defined info profiles
 - refreshes in timed batches
+
+Block-defined billboard contract:
+
+- Each block now decides if it renders overlay info by writing config in `storage ra:temp billboard` before calling `ra:tools/goggles/billboard/handle_billboard`.
+- Supported fields: `name`, `show_name` (`1b`), `show_status` (`1b`), optional `name_x`, `name_y`, `name_z`, `name_scale`.
+- If neither `show_name` nor `show_status` is set, no billboard is rendered for that block.
+- Use this to keep low-information blocks clean while enabling richer overlays on data-heavy blocks.
 
 `ra_wires` adds a goggles tinkering path:
 
