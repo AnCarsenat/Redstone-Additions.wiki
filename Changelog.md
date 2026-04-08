@@ -2,7 +2,7 @@
 
 This page mirrors key datapack milestones from the main project changelog.
 
-## Unreleased (2026-04-07)
+## v5.1.1 (2026-04-07)
 
 ### Added
 
